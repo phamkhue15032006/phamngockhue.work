@@ -7,17 +7,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Bộ màu Monochrome Editorial: Đen – Xám – Trắng ngà */
+    /* Concept Trắng tinh – Đen – Xám (Pure Crisp Monochrome) */
     :root {
-      --bg: #f7f6f2;
+      --bg: #ffffff;
       --surface: #ffffff;
-      --text: #141413;
-      --muted: #5e5d59;
-      --accent: #141413;
-      --accent-hover: #333330;
-      --accent-soft: #eceae4;
-      --border: #e4e2dd;
-      --shadow: 0 4px 20px -2px rgba(20, 20, 19, 0.04);
+      --surface-subtle: #fafafa;
+      --text: #09090b;
+      --muted: #52525b;
+      --accent: #09090b;
+      --accent-hover: #27272a;
+      --accent-soft: #f4f4f5;
+      --border: #e4e4e7;
+      --shadow: 0 2px 12px -2px rgba(9, 9, 11, 0.04);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -33,7 +34,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(247, 246, 242, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -70,7 +71,7 @@
     /* Tab chuyển ngôn ngữ */
     .lang-tabs {
       display: inline-flex;
-      background: #eceae4;
+      background: #f4f4f5;
       padding: 0.25rem;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -89,8 +90,8 @@
     }
     .lang-btn.active {
       background: var(--text);
-      color: #f7f6f2;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
     }
 
     /* Bố cục chính */
@@ -120,22 +121,22 @@
       object-fit: cover;
     }
     .avatar-placeholder {
-      background: linear-gradient(145deg, #141413, #3f3f3c);
-      color: #f7f6f2;
+      background: linear-gradient(145deg, #09090b, #3f3f46);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.75rem;
       font-weight: 700;
       letter-spacing: 0.03em;
-      border: 2px solid var(--border);
+      border: 1px solid var(--border);
     }
     .hero-content { flex: 1; }
     .badge {
       display: inline-block;
       background: var(--accent-soft);
       color: var(--text);
-      border: 1px solid #dcd9d0;
+      border: 1px solid var(--border);
       font-size: 0.78rem;
       font-weight: 600;
       padding: 0.28rem 0.75rem;
@@ -175,17 +176,17 @@
     }
     .btn-primary {
       background: var(--accent);
-      color: #f7f6f2;
+      color: #ffffff;
     }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-outline {
-      background: var(--surface);
+      background: #ffffff;
       border-color: var(--border);
       color: var(--text);
     }
     .btn-outline:hover {
-      background: var(--bg);
-      border-color: #cfccc4;
+      background: var(--accent-soft);
+      border-color: #d4d4d8;
     }
 
     /* Thông tin liên hệ chỉ hiện khi xuất bản in/PDF */
@@ -204,11 +205,10 @@
       margin-bottom: 1.75rem;
     }
     .pillar-card {
-      background: var(--surface);
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 1.35rem;
-      box-shadow: var(--shadow);
     }
     .pillar-card h3 {
       font-size: 0.98rem;
@@ -248,7 +248,7 @@
     /* Thẻ dự án & nghiên cứu */
     .item-card {
       padding: 1.2rem 0;
-      border-bottom: 1px solid #f0eee9;
+      border-bottom: 1px solid #f4f4f5;
     }
     .item-card:last-child { border-bottom: none; padding-bottom: 0; }
     .item-top {
@@ -269,7 +269,7 @@
       font-weight: 600;
       color: var(--text);
       background: var(--accent-soft);
-      border: 1px solid #dcd9d0;
+      border: 1px solid var(--border);
       padding: 0.2rem 0.65rem;
       border-radius: 6px;
     }
@@ -299,7 +299,7 @@
       gap: 1rem;
     }
     .collab-item {
-      background: var(--bg);
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 1.15rem;
@@ -322,7 +322,7 @@
       margin-top: 1rem;
     }
     .skill-pill {
-      background: var(--bg);
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 0.4rem 0.85rem;
@@ -348,7 +348,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(20, 20, 19, 0.55);
+      background: rgba(9, 9, 11, 0.5);
       z-index: 200;
       align-items: center;
       justify-content: center;
@@ -356,20 +356,20 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      background: var(--surface);
+      background: #ffffff;
       border: 1px solid var(--border);
       max-width: 600px;
       width: 100%;
       border-radius: 18px;
       padding: 2rem;
-      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.12);
       position: relative;
     }
     .modal-close {
       position: absolute;
       top: 1.25rem;
       right: 1.25rem;
-      background: var(--bg);
+      background: var(--accent-soft);
       border: 1px solid var(--border);
       width: 32px;
       height: 32px;
@@ -406,7 +406,7 @@
       }
       body {
         background: #ffffff !important;
-        color: #141413 !important;
+        color: #09090b !important;
         font-size: 10.5pt;
         line-height: 1.45;
       }
@@ -420,7 +420,7 @@
       }
       .hero, .pillar-card, section.box {
         box-shadow: none !important;
-        border: 1px solid #dcd9d0 !important;
+        border: 1px solid #e4e4e7 !important;
         border-radius: 10px !important;
         padding: 1.1rem 1.35rem !important;
         margin-bottom: 0.9rem !important;
