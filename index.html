@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -29,58 +29,66 @@
       line-height: 1.65;
     }
 
-    /* Thanh điều hướng cố định */
+    /* Thanh điều hướng ngang trên cùng */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 0.85rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
+      flex-wrap: wrap;
     }
-    .brand {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-    }
-    .nav-links {
+    .nav-menu {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
+      gap: 0.35rem;
+      flex-wrap: wrap;
     }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
+    .nav-tab {
+      border: none;
+      background: transparent;
+      padding: 0.45rem 0.85rem;
       font-size: 0.9rem;
       font-weight: 500;
-      transition: color 0.2s;
+      color: var(--muted);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
     }
-    .nav-links a:hover { color: var(--text); }
+    .nav-tab:hover {
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+    .nav-tab.active {
+      color: var(--text);
+      font-weight: 700;
+      background: var(--accent-soft);
+    }
 
-    /* Tab chuyển ngôn ngữ */
+    /* Tab chuyển ngôn ngữ English / Tiếng Việt */
     .lang-tabs {
       display: inline-flex;
       background: #f4f4f5;
-      padding: 0.25rem;
+      padding: 0.22rem;
       border-radius: 10px;
       border: 1px solid var(--border);
     }
     .lang-btn {
       border: none;
       background: transparent;
-      padding: 0.35rem 0.75rem;
-      font-size: 0.82rem;
+      padding: 0.32rem 0.75rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--muted);
       border-radius: 7px;
@@ -96,26 +104,39 @@
 
     /* Bố cục chính */
     .container {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 2rem 1.25rem 4rem;
     }
 
-    /* Phần đầu trang (Hero) */
+    /* Quản lý hiển thị từng trang (Tab View) */
+    .page-view {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+    .page-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Phần đầu trang Giới thiệu (Hero) */
     .hero {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 2.75rem;
-      margin-bottom: 1.75rem;
+      padding: 2.5rem;
+      margin-bottom: 1.5rem;
       box-shadow: var(--shadow);
       display: flex;
       gap: 2rem;
       align-items: center;
     }
     .avatar-placeholder, .avatar-img {
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
       border-radius: 50%;
       flex-shrink: 0;
       object-fit: cover;
@@ -126,10 +147,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.75rem;
+      font-size: 1.65rem;
       font-weight: 700;
       letter-spacing: 0.03em;
-      border: 1px solid var(--border);
     }
     .hero-content { flex: 1; }
     .badge {
@@ -139,34 +159,34 @@
       border: 1px solid var(--border);
       font-size: 0.78rem;
       font-weight: 600;
-      padding: 0.28rem 0.75rem;
+      padding: 0.25rem 0.75rem;
       border-radius: 999px;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.65rem;
     }
     h1 {
-      font-size: 2.1rem;
+      font-size: 2rem;
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.2;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.5rem;
     }
     .subtitle {
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       color: var(--muted);
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.25rem;
     }
     .cta-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.58rem 1.1rem;
+      padding: 0.55rem 1.05rem;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 500;
       text-decoration: none;
       cursor: pointer;
@@ -189,7 +209,6 @@
       border-color: #d4d4d8;
     }
 
-    /* Thông tin liên hệ chỉ hiện khi xuất bản in/PDF */
     .print-contact-info {
       display: none;
       font-size: 0.9rem;
@@ -197,228 +216,136 @@
       margin-top: 0.5rem;
     }
 
-    /* 3 Cột giá trị cốt lõi */
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin-bottom: 1.75rem;
-    }
-    .pillar-card {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.35rem;
-    }
-    .pillar-card h3 {
-      font-size: 0.98rem;
-      font-weight: 700;
-      margin-bottom: 0.4rem;
-      color: var(--text);
-    }
-    .pillar-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
     /* Khung nội dung chuẩn */
     section.box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 2.25rem 2.5rem;
-      margin-bottom: 1.75rem;
+      padding: 2rem 2.25rem;
+      margin-bottom: 1.5rem;
       box-shadow: var(--shadow);
     }
     .section-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.75rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.7rem;
       border-bottom: 1px solid var(--border);
     }
     h2 {
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       font-weight: 700;
       letter-spacing: -0.01em;
     }
 
-    /* Thẻ dự án & nghiên cứu */
-    .item-card {
-      padding: 1.2rem 0;
+    /* Các dòng thông tin trong Giới thiệu */
+    .item-row {
+      padding: 0.95rem 0;
       border-bottom: 1px solid #f4f4f5;
     }
-    .item-card:last-child { border-bottom: none; padding-bottom: 0; }
+    .item-row:last-child { border-bottom: none; padding-bottom: 0; }
     .item-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: baseline;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.3rem;
     }
     .item-title {
       font-weight: 600;
-      font-size: 1.04rem;
+      font-size: 1rem;
       color: var(--text);
     }
-    .item-tag {
-      font-size: 0.78rem;
+    .item-link {
       font-weight: 600;
+      font-size: 1rem;
       color: var(--text);
-      background: var(--accent-soft);
-      border: 1px solid var(--border);
-      padding: 0.2rem 0.65rem;
-      border-radius: 6px;
-    }
-    .item-desc {
-      font-size: 0.94rem;
-      color: var(--muted);
-      margin-bottom: 0.65rem;
-    }
-    .detail-link {
-      background: none;
-      border: none;
-      color: var(--text);
-      font-size: 0.86rem;
-      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
       cursor: pointer;
-      padding: 0;
-      font-family: inherit;
+      transition: color 0.15s;
+    }
+    .item-link:hover {
+      color: var(--muted);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-    .detail-link:hover { color: var(--muted); }
-
-    /* Lĩnh vực hợp tác */
-    .collab-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-    }
-    .collab-item {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.15rem;
-    }
-    .collab-item h4 {
-      font-size: 0.96rem;
+    .item-meta {
+      font-size: 0.8rem;
       font-weight: 600;
-      margin-bottom: 0.35rem;
+      color: var(--muted);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 0.18rem 0.6rem;
+      border-radius: 6px;
     }
-    .collab-item p {
-      font-size: 0.88rem;
+    .item-desc {
+      font-size: 0.92rem;
       color: var(--muted);
     }
-
-    /* Kỹ năng */
-    .skills-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-top: 1rem;
+    .exp-list {
+      margin-top: 0.45rem;
+      padding-left: 1.15rem;
+      font-size: 0.91rem;
+      color: var(--muted);
     }
-    .skill-pill {
+    .exp-list li { margin-bottom: 0.25rem; }
+
+    /* Trạng thái để trống cho các trang Dự án, Nghiên cứu, Bình luận */
+    .empty-state {
       background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      border: 1px dashed #d4d4d8;
+      border-radius: 16px;
+      padding: 3.5rem 2rem;
+      text-align: center;
+      color: var(--muted);
+    }
+    .empty-state h3 {
       color: var(--text);
-      padding: 0.4rem 0.85rem;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      font-weight: 500;
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+    .empty-state p {
+      font-size: 0.9rem;
     }
 
     /* Điều khiển hiển thị ngôn ngữ */
-    [data-lang="vi"] { display: none; }
-    body.lang-vi [data-lang="en"] { display: none; }
-    body.lang-vi [data-lang="vi"] { display: block; }
-    body.lang-vi span[data-lang="vi"],
-    body.lang-vi a[data-lang="vi"],
-    body.lang-vi button[data-lang="vi"] { display: inline-flex; }
-    span[data-lang="en"], a[data-lang="en"], button[data-lang="en"] { display: inline-flex; }
-    body.lang-vi span[data-lang="en"],
-    body.lang-vi a[data-lang="en"],
-    body.lang-vi button[data-lang="en"] { display: none; }
-
-    /* Modal Popup */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(9, 9, 11, 0.5);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      max-width: 600px;
-      width: 100%;
-      border-radius: 18px;
-      padding: 2rem;
-      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.12);
-      position: relative;
-    }
-    .modal-close {
-      position: absolute;
-      top: 1.25rem;
-      right: 1.25rem;
-      background: var(--accent-soft);
-      border: 1px solid var(--border);
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
-      color: var(--text);
-    }
-    .modal-box h3 { font-size: 1.2rem; margin-bottom: 0.5rem; padding-right: 2rem; }
-    .modal-box .modal-meta { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-bottom: 1rem; }
-    .modal-box p { font-size: 0.95rem; color: var(--muted); margin-bottom: 0.85rem; }
+    [data-lang="en"] { display: none; }
+    body.lang-en [data-lang="vi"] { display: none; }
+    body.lang-en [data-lang="en"] { display: block; }
+    body.lang-en span[data-lang="en"],
+    body.lang-en a[data-lang="en"],
+    body.lang-en button[data-lang="en"] { display: inline-flex; }
+    span[data-lang="vi"], a[data-lang="vi"], button[data-lang="vi"] { display: inline-flex; }
+    body.lang-en span[data-lang="vi"],
+    body.lang-en a[data-lang="vi"],
+    body.lang-en button[data-lang="vi"] { display: none; }
 
     footer {
       text-align: center;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--muted);
-      margin-top: 2rem;
+      margin-top: 2.5rem;
     }
 
     @media (max-width: 720px) {
       .hero { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
       .cta-group { justify-content: center; }
-      .pillars { grid-template-columns: 1fr; }
-      .collab-grid { grid-template-columns: 1fr; }
-      .nav-links a.hide-mobile { display: none; }
-      section.box { padding: 1.75rem 1.5rem; }
+      section.box { padding: 1.65rem 1.35rem; }
+      .nav-inner { justify-content: center; }
     }
 
-    /* CẤU HÌNH ĐỊNH DẠNG KHI XUẤT RA FILE PDF / IN ẤN */
+    /* CẤU HÌNH IN / XUẤT PDF */
     @media print {
-      @page {
-        size: A4;
-        margin: 12mm 14mm;
-      }
-      body {
-        background: #ffffff !important;
-        color: #09090b !important;
-        font-size: 10.5pt;
-        line-height: 1.45;
-      }
-      .navbar, .cta-group, .detail-link, .modal-backdrop, footer {
-        display: none !important;
-      }
-      .container {
-        max-width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      .hero, .pillar-card, section.box {
+      @page { size: A4; margin: 12mm 14mm; }
+      body { background: #ffffff !important; color: #09090b !important; font-size: 10.5pt; line-height: 1.45; }
+      .navbar, .cta-group, footer { display: none !important; }
+      .container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .hero, section.box {
         box-shadow: none !important;
         border: 1px solid #e4e4e7 !important;
         border-radius: 10px !important;
@@ -426,383 +353,371 @@
         margin-bottom: 0.9rem !important;
         break-inside: avoid;
       }
-      .hero {
-        flex-direction: row !important;
-        text-align: left !important;
-        gap: 1.25rem !important;
-      }
-      .avatar-placeholder, .avatar-img {
-        width: 72px !important;
-        height: 72px !important;
-        font-size: 1.3rem !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      h1 { font-size: 1.65rem !important; margin-bottom: 0.25rem !important; }
-      .subtitle { font-size: 0.95rem !important; margin-bottom: 0.4rem !important; }
-      .print-contact-info {
-        display: block !important;
-        font-weight: 500;
-      }
-      .pillars {
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 0.75rem !important;
-        margin-bottom: 0.9rem !important;
-      }
-      .collab-grid {
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 0.75rem !important;
-      }
-      .badge, .item-tag, .skill-pill {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .item-card { padding: 0.75rem 0 !important; }
-      .section-header { margin-bottom: 0.75rem !important; padding-bottom: 0.45rem !important; }
+      .hero { flex-direction: row !important; text-align: left !important; gap: 1.25rem !important; }
+      .avatar-placeholder { width: 70px !important; height: 70px !important; font-size: 1.25rem !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .print-contact-info { display: block !important; font-weight: 500; }
+      .item-meta { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Thanh điều hướng & Nút chuyển ngôn ngữ -->
+  <!-- THANH NGANG TRÊN CÙNG (5 THÀNH PHẦN) -->
   <nav class="navbar">
     <div class="nav-inner">
-      <a href="#" class="brand">PNK.</a>
-      <div class="nav-links">
-        <a href="#projects" class="hide-mobile" data-lang="en">Projects</a>
-        <a href="#projects" class="hide-mobile" data-lang="vi">Dự án</a>
+      <div class="nav-menu" role="tablist">
+        <!-- 1. Giới thiệu -->
+        <button class="nav-tab active" data-tab="about" onclick="switchPage('about')">
+          <span data-lang="vi">Giới thiệu</span>
+          <span data-lang="en">About</span>
+        </button>
 
-        <a href="#research" class="hide-mobile" data-lang="en">Research</a>
-        <a href="#research" class="hide-mobile" data-lang="vi">Nghiên cứu</a>
+        <!-- 2. Dự án -->
+        <button class="nav-tab" data-tab="projects" onclick="switchPage('projects')">
+          <span data-lang="vi">Dự án</span>
+          <span data-lang="en">Projects</span>
+        </button>
 
-        <a href="#collaborate" class="hide-mobile" data-lang="en">Collaborate</a>
-        <a href="#collaborate" class="hide-mobile" data-lang="vi">Hợp tác</a>
+        <!-- 3. Nghiên cứu -->
+        <button class="nav-tab" data-tab="research" onclick="switchPage('research')">
+          <span data-lang="vi">Nghiên cứu</span>
+          <span data-lang="en">Research</span>
+        </button>
 
-        <div class="lang-tabs" role="tablist" aria-label="Language Switcher">
-          <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
-          <button class="lang-btn" id="btn-vi" onclick="setLang('vi')">Tiếng Việt</button>
-        </div>
+        <!-- 4. Bình luận / Commentary -->
+        <button class="nav-tab" data-tab="commentary" onclick="switchPage('commentary')">
+          <span data-lang="vi">Bình luận</span>
+          <span data-lang="en">Commentary</span>
+        </button>
+      </div>
+
+      <!-- 5. Nút chọn English / Tiếng Việt -->
+      <div class="lang-tabs" role="tablist" aria-label="Language Switcher">
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+        <button class="lang-btn active" id="btn-vi" onclick="setLang('vi')">Tiếng Việt</button>
       </div>
     </div>
   </nav>
 
   <div class="container">
 
-    <!-- PHẦN ĐẦU TRANG (HERO) -->
-    <header class="hero">
-      <div class="avatar-placeholder">PNK</div>
-      <div class="hero-content">
-        <span class="badge" data-lang="en">Ho Chi Minh City, Vietnam • Open to Innovation & LegalTech</span>
-        <span class="badge" data-lang="vi">TP. Hồ Chí Minh, Việt Nam • Kết nối Đổi mới sáng tạo & Pháp lý</span>
+    <!-- =========================================================
+         TRANG 1: GIỚI THIỆU (HIỂN THỊ MẶC ĐỊNH KHI VÀO LINK)
+    ========================================================== -->
+    <div id="page-about" class="page-view active">
+      
+      <!-- Thông tin định danh -->
+      <header class="hero">
+        <div class="avatar-placeholder">PNK</div>
+        <div class="hero-content">
+          <span class="badge" data-lang="vi">TP. Hồ Chí Minh, Việt Nam</span>
+          <span class="badge" data-lang="en">Ho Chi Minh City, Vietnam</span>
 
-        <h1>Phạm Ngọc Khuê</h1>
+          <h1>Phạm Ngọc Khuê</h1>
 
-        <p class="subtitle" data-lang="en">
-          Dual-Degree Student in <strong>Law & Legal English</strong> at Ho Chi Minh City University of Law (HCMUL). 
-          Bridging legal compliance, multilingual communication, and early-stage digital product building.
-        </p>
-        <p class="subtitle" data-lang="vi">
-          Sinh viên chương trình song bằng <strong>Luật học & Tiếng Anh pháp lý</strong> tại Trường Đại học Luật TP.HCM (HCMUL). 
-          Kết nối tư duy tuân thủ pháp lý, giao tiếp đa ngôn ngữ và phát triển sản phẩm số.
-        </p>
+          <p class="subtitle" data-lang="vi">
+            Sinh viên năm 3 chuyên ngành Luật Quốc tế & Anh văn pháp lý — Định hướng Tư vấn pháp lý, Nghiên cứu khoa học và Biên dịch pháp lý.
+          </p>
+          <p class="subtitle" data-lang="en">
+            Third-year Dual-Degree Student in International Law & Legal English — Focused on Legal Advisory, Academic Research, and Legal Translation.
+          </p>
 
-        <!-- Thông tin liên hệ hiển thị rõ trên bản xuất PDF -->
-        <div class="print-contact-info">
-          Email: phamkhue15032006@gmail.com &nbsp;|&nbsp; Tel: +84 799 303 009 &nbsp;|&nbsp; Ho Chi Minh City, Vietnam
+          <div class="print-contact-info">
+            Email: phamkhue15032006@gmail.com &nbsp;|&nbsp; Tel: +84 799 303 009 &nbsp;|&nbsp; Ho Chi Minh City, Vietnam
+          </div>
+
+          <div class="cta-group">
+            <a href="mailto:phamkhue15032006@gmail.com" class="btn btn-primary" data-lang="vi">Gửi Email</a>
+            <a href="mailto:phamkhue15032006@gmail.com" class="btn btn-primary" data-lang="en">Email Me</a>
+
+            <button class="btn btn-outline" onclick="exportPDF()" data-lang="vi">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Xuất CV / PDF
+            </button>
+            <button class="btn btn-outline" onclick="exportPDF()" data-lang="en">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export CV / PDF
+            </button>
+
+            <button class="btn btn-outline" onclick="copyEmail()" id="copy-btn-vi" data-lang="vi">Sao chép Email</button>
+            <button class="btn btn-outline" onclick="copyEmail()" id="copy-btn-en" data-lang="en">Copy Email</button>
+
+            <a href="tel:+84799303009" class="btn btn-outline">+84 799 303 009</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- 1. Học vấn -->
+      <section class="box">
+        <div class="section-header">
+          <h2 data-lang="vi">Học vấn</h2>
+          <h2 data-lang="en">Education</h2>
+        </div>
+        <div class="item-row">
+          <div class="item-top">
+            <span class="item-title" data-lang="vi">Trường Đại học Luật Thành phố Hồ Chí Minh (HCMUL)</span>
+            <span class="item-title" data-lang="en">Ho Chi Minh City University of Law (HCMUL)</span>
+            <span class="item-meta" data-lang="vi">Sinh viên Năm 3</span>
+            <span class="item-meta" data-lang="en">Year 3 Student</span>
+          </div>
+          <p class="item-desc" data-lang="vi">
+            Chương trình đào tạo song bằng: Ngành <strong>Luật</strong> (chuyên ngành <strong>Luật Quốc tế</strong>) và Ngành <strong>Ngôn ngữ Anh</strong> (chuyên ngành <strong>Anh văn pháp lý</strong>).
+          </p>
+          <p class="item-desc" data-lang="en">
+            Dual-Degree Program: Bachelor of <strong>Laws</strong> (Major in <strong>International Law</strong>) and Bachelor of <strong>English Language</strong> (Major in <strong>Legal English</strong>).
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Dự án (Link trực tiếp sang tab Dự án) -->
+      <section class="box">
+        <div class="section-header">
+          <h2 data-lang="vi">Dự án & Tư vấn pháp lý</h2>
+          <h2 data-lang="en">Projects & Legal Advisory</h2>
         </div>
 
-        <div class="cta-group">
-          <a href="mailto:phamkhue15032006@gmail.com" class="btn btn-primary" data-lang="en">Email Me</a>
-          <a href="mailto:phamkhue15032006@gmail.com" class="btn btn-primary" data-lang="vi">Gửi Email</a>
-
-          <!-- Nút xuất CV/Portfolio ra PDF -->
-          <button class="btn btn-outline" onclick="exportPDF()" data-lang="en">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Export PDF
-          </button>
-          <button class="btn btn-outline" onclick="exportPDF()" data-lang="vi">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Xuất bản PDF
-          </button>
-
-          <button class="btn btn-outline" onclick="copyEmail()" id="copy-btn-en" data-lang="en">Copy Email</button>
-          <button class="btn btn-outline" onclick="copyEmail()" id="copy-btn-vi" data-lang="vi">Sao chép Email</button>
-
-          <a href="tel:+84799303009" class="btn btn-outline">+84 799 303 009</a>
+        <div class="item-row">
+          <div class="item-top">
+            <a class="item-link" onclick="navigateToSection('projects', 'proj-item-1')">
+              <span data-lang="vi">Tư vấn tuân thủ pháp lý & Đăng ký bản quyền sản phẩm số ↗</span>
+              <span data-lang="en">Digital Product Legal Compliance & Software Copyright Advisory ↗</span>
+            </a>
+            <span class="item-meta">2026</span>
+          </div>
+          <p class="item-desc" data-lang="vi">
+            Xây dựng khung tuân thủ pháp luật Việt Nam, chính sách bảo vệ dữ liệu người dùng và thủ tục đăng ký quyền tác giả cho ứng dụng web.
+          </p>
+          <p class="item-desc" data-lang="en">
+            Structuring Vietnamese regulatory compliance, user data protection policies, and copyright registration for web applications.
+          </p>
         </div>
-      </div>
-    </header>
 
-    <!-- 3 GIÁ TRỊ CỐT LÕI -->
-    <div class="pillars">
-      <div class="pillar-card">
-        <h3 data-lang="en">Legal & Compliance Mindset</h3>
-        <h3 data-lang="vi">Tư duy Pháp lý & Tuân thủ</h3>
-        <p data-lang="en">Structuring regulatory compliance, data privacy, and intellectual property protection for digital ventures.</p>
-        <p data-lang="vi">Xây dựng khung tuân thủ pháp luật, bảo vệ dữ liệu và quyền sở hữu trí tuệ cho các dự án công nghệ.</p>
-      </div>
-      <div class="pillar-card">
-        <h3 data-lang="en">Multilingual Bridge</h3>
-        <h3 data-lang="vi">Cầu nối Đa ngôn ngữ</h3>
-        <p data-lang="en">Native Vietnamese, fluent Legal English, and active German study (C1 track) for cross-border collaboration.</p>
-        <p data-lang="vi">Tiếng Việt bản ngữ, Tiếng Anh chuyên ngành pháp lý và đang chinh phục tiếng Đức (lộ trình C1) cho hợp tác quốc tế.</p>
-      </div>
-      <div class="pillar-card">
-        <h3 data-lang="en">Product & Ecosystem Builder</h3>
-        <h3 data-lang="vi">Xây dựng Sản phẩm & Hệ sinh thái</h3>
-        <p data-lang="en">Hands-on experience developing web applications and participating in startup innovation communities.</p>
-        <p data-lang="vi">Trực tiếp thiết kế, phát triển ứng dụng web cá nhân và tham gia các cộng đồng khởi nghiệp đổi mới sáng tạo.</p>
-      </div>
+        <div class="item-row">
+          <div class="item-top">
+            <a class="item-link" onclick="navigateToSection('projects', 'proj-item-2')">
+              <span data-lang="vi">[Tên dự án / Case tư vấn tiếp theo — Bấm để xem chi tiết] ↗</span>
+              <span data-lang="en">[Next Advisory Case / Project — Click to view details] ↗</span>
+            </a>
+            <span class="item-meta" data-lang="vi">Đang cập nhật</span>
+            <span class="item-meta" data-lang="en">In Progress</span>
+          </div>
+          <p class="item-desc" data-lang="vi">
+            Tóm tắt ngắn gọn phạm vi tư vấn pháp lý và kết quả đạt được.
+          </p>
+          <p class="item-desc" data-lang="en">
+            Brief summary of legal advisory scope and key deliverables.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. Nghiên cứu / Công bố (Link trực tiếp sang tab Nghiên cứu) -->
+      <section class="box">
+        <div class="section-header">
+          <h2 data-lang="vi">Nghiên cứu & Công bố</h2>
+          <h2 data-lang="en">Research & Publications</h2>
+        </div>
+
+        <div class="item-row">
+          <div class="item-top">
+            <a class="item-link" onclick="navigateToSection('research', 'res-item-1')">
+              <span data-lang="vi">Xung đột thẩm quyền tài phán hình sự trên không gian mạng & Nguyên tắc Ne Bis In Idem ↗</span>
+              <span data-lang="en">Criminal Jurisdiction Conflicts in Cyberspace & the Ne Bis In Idem Principle ↗</span>
+            </a>
+            <span class="item-meta" data-lang="vi">Tóm tắt Hội thảo • 2026</span>
+            <span class="item-meta" data-lang="en">Conference Abstract • 2026</span>
+          </div>
+          <p class="item-desc" data-lang="vi">
+            Phân tích tranh chấp thẩm quyền tài phán hình sự xuyên biên giới theo Công ước Liên Hợp Quốc về Chống tội phạm mạng.
+          </p>
+          <p class="item-desc" data-lang="en">
+            Examining cross-border criminal jurisdiction disputes under the United Nations Convention against Cybercrime.
+          </p>
+        </div>
+
+        <div class="item-row">
+          <div class="item-top">
+            <a class="item-link" onclick="navigateToSection('research', 'res-item-2')">
+              <span data-lang="vi">Bảo đảm quyền được xét xử công bằng của bị cáo trong phiên tòa hình sự trực tuyến ↗</span>
+              <span data-lang="en">Ensuring the Defendant's Right to a Fair Trial in Online Criminal Hearings ↗</span>
+            </a>
+            <span class="item-meta" data-lang="vi">NCKH Sinh viên • 2026</span>
+            <span class="item-meta" data-lang="en">Student Research • 2026</span>
+          </div>
+          <p class="item-desc" data-lang="vi">
+            Đề tài nghiên cứu khoa học cấp trường nghiệm thu trước Hội đồng Khoa Luật Quốc tế, ĐH Luật TP.HCM.
+          </p>
+          <p class="item-desc" data-lang="en">
+            Institutional research project reviewed by the Faculty of International Law Council at HCMUL.
+          </p>
+        </div>
+
+        <div class="item-row">
+          <div class="item-top">
+            <a class="item-link" onclick="navigateToSection('research', 'res-item-3')">
+              <span data-lang="vi">Sự tham gia của thanh niên vào quản lý nhà nước và cơ chế đối thoại theo Luật Thanh niên 2020 ↗</span>
+              <span data-lang="en">Youth Participation in State Management & Dialogue Mechanisms under the 2020 Youth Law ↗</span>
+            </a>
+            <span class="item-meta" data-lang="vi">Tham luận Hội thảo • 2026</span>
+            <span class="item-meta" data-lang="en">Conference Paper • 2026</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Kinh nghiệm làm việc -->
+      <section class="box">
+        <div class="section-header">
+          <h2 data-lang="vi">Kinh nghiệm làm việc</h2>
+          <h2 data-lang="en">Work Experience</h2>
+        </div>
+
+        <div class="item-row">
+          <div class="item-top">
+            <span class="item-title" data-lang="vi">Thực tập sinh Pháp lý (Legal Intern) — [Tên Tổ chức / Văn phòng Luật]</span>
+            <span class="item-title" data-lang="en">Legal Intern — [Organization / Law Firm Name]</span>
+            <span class="item-meta" data-lang="vi">[Thời gian thực tập]</span>
+            <span class="item-meta" data-lang="en">[Duration]</span>
+          </div>
+          <ul class="exp-list" data-lang="vi">
+            <li>Nghiên cứu hồ sơ vụ việc, rà soát văn bản quy phạm pháp luật và tổng hợp báo cáo phân tích pháp lý.</li>
+            <li>Hỗ trợ soạn thảo, biên dịch hợp đồng và tài liệu pháp lý song ngữ Anh – Việt.</li>
+            <li>[Bổ sung các đầu việc cụ thể bạn đã thực hiện tại nơi thực tập...]</li>
+          </ul>
+          <ul class="exp-list" data-lang="en">
+            <li>Conducted legal research, reviewed statutory regulations, and drafted analytical legal memos.</li>
+            <li>Assisted in drafting and translating bilingual (English – Vietnamese) contracts and legal documents.</li>
+            <li>[Add specific responsibilities and achievements from your internship...]</li>
+          </ul>
+        </div>
+      </section>
+
     </div>
 
-    <!-- DỰ ÁN & SÁNG KIẾN -->
-    <section class="box" id="projects">
-      <div class="section-header">
-        <h2 data-lang="en">Ventures & Digital Projects</h2>
-        <h2 data-lang="vi">Dự án & Sáng kiến Số</h2>
-      </div>
-
-      <div class="item-card">
-        <div class="item-top">
-          <span class="item-title" data-lang="en">Personal Web & Application Development</span>
-          <span class="item-title" data-lang="vi">Phát triển Website & Ứng dụng Cá nhân</span>
-          <span class="item-tag">2026 – Present</span>
+    <!-- =========================================================
+         TRANG 2: DỰ ÁN (ĐỂ TRỐNG NỘI DUNG CHI TIẾT CHỜ BỔ SUNG)
+    ========================================================== -->
+    <div id="page-projects" class="page-view">
+      <section class="box">
+        <div class="section-header">
+          <h2 data-lang="vi">Dự án & Case tư vấn pháp lý</h2>
+          <h2 data-lang="en">Projects & Legal Advisory Cases</h2>
         </div>
-        <p class="item-desc" data-lang="en">
-          Designing and building web applications for domestic and international users while architecting Vietnamese legal compliance, terms of service, and software copyright registration.
-        </p>
-        <p class="item-desc" data-lang="vi">
-          Thiết kế và phát triển sản phẩm web/ứng dụng phục vụ người dùng trong nước và quốc tế, đồng thời trực tiếp xây dựng quy trình tuân thủ pháp luật Việt Nam, điều khoản sử dụng và đăng ký bản quyền phần mềm.
-        </p>
-        <button class="detail-link" onclick="openModal('proj1')" data-lang="en">View details →</button>
-        <button class="detail-link" onclick="openModal('proj1')" data-lang="vi">Xem chi tiết →</button>
-      </div>
-
-      <div class="item-card">
-        <div class="item-top">
-          <span class="item-title" data-lang="en">Startup & Innovation Ecosystem Engagement (84X – Connect)</span>
-          <span class="item-title" data-lang="vi">Kết nối Hệ sinh thái Khởi nghiệp & Đổi mới sáng tạo (84X – Connect)</span>
-          <span class="item-tag">Community & Strategy</span>
+        <div class="empty-state" id="proj-item-1">
+          <h3 data-lang="vi">Nội dung chi tiết đang được cập nhật</h3>
+          <h3 data-lang="en">Detailed Case Studies Coming Soon</h3>
+          <p data-lang="vi">Các hồ sơ dự án và case tư vấn pháp lý chi tiết sẽ được trình bày tại đây.</p>
+          <p data-lang="en">Detailed project documentation and legal advisory case studies will be published here.</p>
         </div>
-        <p class="item-desc" data-lang="en">
-          Collaborating with interdisciplinary student founders, mentors, and venture builders to validate ideas and integrate legal-business readiness from day one.
-        </p>
-        <p class="item-desc" data-lang="vi">
-          Kết nối cùng sinh viên đa ngành, cố vấn và nhà phát triển dự án để kiểm chứng ý tưởng kinh doanh và tích hợp tính sẵn sàng về pháp lý ngay từ giai đoạn đầu.
-        </p>
-      </div>
-    </section>
+        <div id="proj-item-2"></div>
+      </section>
+    </div>
 
-    <!-- NGHIÊN CỨU KHOA HỌC -->
-    <section class="box" id="research">
-      <div class="section-header">
-        <h2 data-lang="en">Academic Research & Publications</h2>
-        <h2 data-lang="vi">Nghiên cứu Khoa học & Công bố</h2>
-      </div>
-
-      <div class="item-card">
-        <div class="item-top">
-          <span class="item-title" data-lang="en">Criminal Jurisdiction Conflicts in Cyberspace & Ne Bis In Idem Principle</span>
-          <span class="item-title" data-lang="vi">Xung đột thẩm quyền tài phán hình sự trên không gian mạng & Nguyên tắc Ne Bis In Idem</span>
-          <span class="item-tag" data-lang="en">Conference Abstract • 2026</span>
-          <span class="item-tag" data-lang="vi">Tóm tắt Hội thảo • 2026</span>
+    <!-- =========================================================
+         TRANG 3: NGHIÊN CỨU (ĐỂ TRỐNG NỘI DUNG CHI TIẾT CHỜ BỔ SUNG)
+    ========================================================== -->
+    <div id="page-research" class="page-view">
+      <section class="box">
+        <div class="section-header">
+          <h2 data-lang="vi">Công trình Nghiên cứu khoa học</h2>
+          <h2 data-lang="en">Academic Research Works</h2>
         </div>
-        <p class="item-desc" data-lang="en">
-          Analyzed cross-border criminal jurisdiction disputes and double-jeopardy safeguards under the United Nations Convention against Cybercrime.
-        </p>
-        <p class="item-desc" data-lang="vi">
-          Phân tích tranh chấp thẩm quyền tài phán hình sự xuyên biên giới và cơ chế tránh xét xử hai lần cho cùng một hành vi theo Công ước Liên Hợp Quốc về Chống tội phạm mạng.
-        </p>
-        <button class="detail-link" onclick="openModal('res1')" data-lang="en">Read abstract →</button>
-        <button class="detail-link" onclick="openModal('res1')" data-lang="vi">Xem tóm tắt →</button>
-      </div>
-
-      <div class="item-card">
-        <div class="item-top">
-          <span class="item-title" data-lang="en">Ensuring the Defendant's Right to a Fair Trial in Online Criminal Hearings</span>
-          <span class="item-title" data-lang="vi">Bảo đảm quyền được xét xử công bằng của bị cáo trong phiên tòa hình sự trực tuyến</span>
-          <span class="item-tag" data-lang="en">Student Scientific Research • 2026</span>
-          <span class="item-tag" data-lang="vi">NCKH Sinh viên • 2026</span>
+        <div class="empty-state" id="res-item-1">
+          <h3 data-lang="vi">Nội dung chi tiết đang được cập nhật</h3>
+          <h3 data-lang="en">Research Full-Texts & Abstracts Coming Soon</h3>
+          <p data-lang="vi">Toàn văn tóm tắt, phương pháp nghiên cứu và kết quả của từng công trình sẽ được đăng tải tại đây.</p>
+          <p data-lang="en">Detailed abstracts, methodologies, and findings for each research work will be displayed here.</p>
         </div>
-        <p class="item-desc" data-lang="en">
-          Reviewed by the International Law Council at HCMUL; evaluated procedural fairness, digital evidence integrity, and defense rights in virtual courtrooms.
-        </p>
-        <p class="item-desc" data-lang="vi">
-          Đề tài nghiệm thu trước Hội đồng Khoa Luật Quốc tế (ĐH Luật TP.HCM), đánh giá tính công bằng tố tụng, toàn vẹn chứng cứ điện tử và quyền bào chữa tại phiên tòa trực tuyến.
-        </p>
-        <button class="detail-link" onclick="openModal('res2')" data-lang="en">Read abstract →</button>
-        <button class="detail-link" onclick="openModal('res2')" data-lang="vi">Xem tóm tắt →</button>
-      </div>
+        <div id="res-item-2"></div>
+        <div id="res-item-3"></div>
+      </section>
+    </div>
 
-      <div class="item-card">
-        <div class="item-top">
-          <span class="item-title" data-lang="en">Youth Participation in State Management & Dialogue Mechanisms</span>
-          <span class="item-title" data-lang="vi">Sự tham gia của thanh niên vào quản lý nhà nước và cơ chế đối thoại</span>
-          <span class="item-tag" data-lang="en">Conference Paper • 2026</span>
-          <span class="item-tag" data-lang="vi">Tham luận Hội thảo • 2026</span>
+    <!-- =========================================================
+         TRANG 4: BÌNH LUẬN / COMMENTARY (ĐỂ TRỐNG CHỜ ĐĂNG BÀI)
+    ========================================================== -->
+    <div id="page-commentary" class="page-view">
+      <section class="box">
+        <div class="section-header">
+          <h2 data-lang="vi">Bình luận Pháp luật & Tiếng Anh pháp lý</h2>
+          <h2 data-lang="en">Legal Commentary & Legal English</h2>
         </div>
-        <p class="item-desc" data-lang="en">
-          Examined institutional dialogue channels and policy participation frameworks for young citizens under Vietnam's Youth Law 2020.
-        </p>
-        <p class="item-desc" data-lang="vi">
-          Nghiên cứu các kênh đối thoại thể chế và khung pháp lý thúc đẩy sự tham gia hoạch định chính sách của thanh niên theo Luật Thanh niên 2020.
-        </p>
-      </div>
-    </section>
-
-    <!-- LĨNH VỰC HỢP TÁC -->
-    <section class="box" id="collaborate">
-      <div class="section-header">
-        <h2 data-lang="en">Areas of Collaboration</h2>
-        <h2 data-lang="vi">Lĩnh vực Hợp tác & Đóng góp</h2>
-      </div>
-      <div class="collab-grid">
-        <div class="collab-item">
-          <h4 data-lang="en">Startup Legal & IP Readiness</h4>
-          <h4 data-lang="vi">Pháp lý Khởi nghiệp & Sở hữu trí tuệ</h4>
-          <p data-lang="en">Researching regulatory frameworks, user privacy policies, copyright registration, and risk assessment for early-stage teams.</p>
-          <p data-lang="vi">Nghiên cứu khung pháp lý, chính sách bảo mật dữ liệu người dùng, đăng ký bản quyền và rà soát rủi ro cho các nhóm dự án giai đoạn đầu.</p>
+        <div class="empty-state">
+          <h3 data-lang="vi">Chuyên mục Bình luận đang được xây dựng</h3>
+          <h3 data-lang="en">Commentary Section Under Construction</h3>
+          <p data-lang="vi">Nơi chia sẻ các bài viết phân tích pháp luật, nghiên cứu pháp lý và chuyên đề Tiếng Anh pháp lý.</p>
+          <p data-lang="en">A dedicated space for legal analysis, doctrinal commentary, and Legal English insights.</p>
         </div>
-        <div class="collab-item">
-          <h4 data-lang="en">Legal Translation & Bilingual Drafting</h4>
-          <h4 data-lang="vi">Biên dịch Pháp lý & Soạn thảo Song ngữ</h4>
-          <p data-lang="en">Translating contracts, policy briefs, and academic/commercial documents between English and Vietnamese with legal precision.</p>
-          <p data-lang="vi">Biên dịch hợp đồng, tài liệu chính sách và văn bản thương mại Anh – Việt / Việt – Anh với độ chính xác cao về thuật ngữ pháp lý.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- HỌC VẤN & KỸ NĂNG -->
-    <section class="box">
-      <div class="section-header">
-        <h2 data-lang="en">Education & Competencies</h2>
-        <h2 data-lang="vi">Học vấn & Kỹ năng</h2>
-      </div>
-      <div class="item-card" style="padding-top: 0;">
-        <div class="item-top">
-          <span class="item-title" data-lang="en">Ho Chi Minh City University of Law (HCMUL)</span>
-          <span class="item-title" data-lang="vi">Trường Đại học Luật TP. Hồ Chí Minh (HCMUL)</span>
-          <span class="item-tag">2024 – 2029</span>
-        </div>
-        <p class="item-desc" data-lang="en">Dual Bachelor's Degree in <strong>Law</strong> and <strong>Legal English</strong> (Year 3).</p>
-        <p class="item-desc" data-lang="vi">Chương trình Cử nhân Song bằng: <strong>Luật học</strong> và <strong>Ngôn ngữ Anh (chuyên ngành Anh văn pháp lý)</strong> — Năm 3.</p>
-      </div>
-
-      <div class="skills-wrap">
-        <span class="skill-pill">Legal Research & Compliance</span>
-        <span class="skill-pill">Copyright & IP Registration</span>
-        <span class="skill-pill">Legal English & Translation</span>
-        <span class="skill-pill">Cross-Border Policy Analysis</span>
-        <span class="skill-pill">Vietnamese (Native)</span>
-        <span class="skill-pill">English (Fluent)</span>
-        <span class="skill-pill">German (C1 Track)</span>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <footer>
-      <span data-lang="en">© 2026 Phạm Ngọc Khuê. Bilingual Portfolio hosted on GitHub Pages.</span>
-      <span data-lang="vi">© 2026 Phạm Ngọc Khuê. Portfolio song ngữ lưu trữ trên GitHub Pages.</span>
+      <span data-lang="vi">© 2026 Phạm Ngọc Khuê.</span>
+      <span data-lang="en">© 2026 Phạm Ngọc Khuê.</span>
     </footer>
   </div>
 
-  <!-- MODAL POPUP -->
-  <div class="modal-backdrop" id="modal" onclick="closeModal(event)">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <button class="modal-close" onclick="closeModal()">×</button>
-      <div class="modal-meta" id="modal-meta"></div>
-      <h3 id="modal-title"></h3>
-      <p id="modal-body"></p>
-    </div>
-  </div>
-
   <script>
-    let currentLang = localStorage.getItem('pnk_lang') || 'en';
+    let currentLang = localStorage.getItem('pnk_lang') || 'vi';
 
-    const modalData = {
-      proj1: {
-        en: {
-          meta: 'Product & Compliance • 2026 – Present',
-          title: 'Personal Web & Application Development',
-          body: 'Currently designing and building a web application tailored for both domestic and international audiences. Beyond UI/UX and technical implementation, this initiative serves as a practical sandbox for structuring end-to-end Vietnamese legal compliance, user data governance, and software copyright registration.'
-        },
-        vi: {
-          meta: 'Sản phẩm & Tuân thủ Pháp lý • 2026 – Hiện tại',
-          title: 'Phát triển Website & Ứng dụng Cá nhân',
-          body: 'Trực tiếp thiết kế và xây dựng sản phẩm web/ứng dụng hướng tới cả người dùng trong nước và quốc tế. Song song với quá trình phát triển kỹ thuật, dự án áp dụng thực tiễn toàn bộ quy trình tuân thủ pháp luật Việt Nam, quản trị dữ liệu người dùng và thủ tục đăng ký bản quyền phần mềm.'
-        }
-      },
-      res1: {
-        en: {
-          meta: 'Academic Conference Abstract • 2026',
-          title: 'Criminal Jurisdiction Conflicts in Cyberspace & Ne Bis In Idem',
-          body: 'This paper explores overlapping state claims over cybercrimes committed across borders and evaluates how the ne bis in idem (double jeopardy) principle can be operationalized under the United Nations Convention against Cybercrime to protect defendants while preserving international cooperation.'
-        },
-        vi: {
-          meta: 'Tóm tắt Bài viết Hội thảo Khoa học • 2026',
-          title: 'Xung đột thẩm quyền tài phán hình sự trên không gian mạng & Nguyên tắc Ne Bis In Idem',
-          body: 'Bài viết phân tích sự chồng chéo thẩm quyền tài phán giữa các quốc gia đối với tội phạm mạng xuyên biên giới, đồng thời đánh giá cơ chế áp dụng nguyên tắc ne bis in idem (không xét xử hai lần cho cùng một hành vi) trong khuôn khổ Công ước Liên Hợp Quốc về Chống tội phạm mạng.'
-        }
-      },
-      res2: {
-        en: {
-          meta: 'Student Scientific Research • 2026',
-          title: "Ensuring the Defendant's Right to a Fair Trial in Online Criminal Hearings",
-          body: 'Conducted at HCMUL and reviewed by the International Law Council. The study investigates technical, evidentiary, and procedural barriers in remote criminal proceedings, proposing legal benchmarks to safeguard effective legal representation and public trial standards.'
-        },
-        vi: {
-          meta: 'Đề tài Nghiên cứu Khoa học Sinh viên • 2026',
-          title: 'Bảo đảm quyền được xét xử công bằng của bị cáo trong phiên tòa hình sự trực tuyến',
-          body: 'Đề tài thực hiện tại Trường Đại học Luật TP.HCM và nghiệm thu trước Hội đồng Khoa Luật Quốc tế. Nghiên cứu chỉ ra các rào cản về kỹ thuật, chứng cứ điện tử và trình tự tố tụng trong xét xử trực tuyến, từ đó đề xuất các tiêu chuẩn bảo đảm quyền bào chữa thực chất của bị cáo.'
-        }
-      }
-    };
+    // Chuyển đổi giữa 4 tab trên thanh điều hướng
+    function switchPage(tabName) {
+      document.querySelectorAll('.page-view').forEach(page => page.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
 
+      document.getElementById('page-' + tabName).classList.add('active');
+      document.querySelector(`.nav-tab[data-tab="${tabName}"]`).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Chuyển từ link tóm tắt ở trang Giới thiệu sang đúng mục ở trang Dự án / Nghiên cứu
+    function navigateToSection(tabName, elementId) {
+      switchPage(tabName);
+      setTimeout(() => {
+        const target = document.getElementById(elementId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 60);
+    }
+
+    // Chuyển đổi ngôn ngữ Tiếng Việt / English
     function setLang(lang) {
       currentLang = lang;
       localStorage.setItem('pnk_lang', lang);
       document.documentElement.lang = lang;
 
-      if (lang === 'vi') {
-        document.body.classList.add('lang-vi');
-        document.getElementById('btn-vi').classList.add('active');
-        document.getElementById('btn-en').classList.remove('active');
-      } else {
-        document.body.classList.remove('lang-vi');
+      if (lang === 'en') {
+        document.body.classList.add('lang-en');
         document.getElementById('btn-en').classList.add('active');
         document.getElementById('btn-vi').classList.remove('active');
+      } else {
+        document.body.classList.remove('lang-en');
+        document.getElementById('btn-vi').classList.add('active');
+        document.getElementById('btn-en').classList.remove('active');
       }
     }
 
+    // Xuất CV / Portfolio ở tab Giới thiệu ra file PDF
     function exportPDF() {
+      switchPage('about');
       const originalTitle = document.title;
-      document.title = currentLang === 'vi' 
-        ? 'CV_Portfolio_Pham_Ngoc_Khue_VI' 
+      document.title = currentLang === 'vi'
+        ? 'CV_Portfolio_Pham_Ngoc_Khue_VI'
         : 'CV_Portfolio_Pham_Ngoc_Khue_EN';
-      window.print();
-      document.title = originalTitle;
-    }
-
-    function openModal(id) {
-      const content = modalData[id][currentLang];
-      document.getElementById('modal-meta').textContent = content.meta;
-      document.getElementById('modal-title').textContent = content.title;
-      document.getElementById('modal-body').textContent = content.body;
-      document.getElementById('modal').classList.add('open');
-    }
-
-    function closeModal() {
-      document.getElementById('modal').classList.remove('open');
+      setTimeout(() => {
+        window.print();
+        document.title = originalTitle;
+      }, 100);
     }
 
     function copyEmail() {
       navigator.clipboard.writeText('phamkhue15032006@gmail.com');
-      const btnEn = document.getElementById('copy-btn-en');
       const btnVi = document.getElementById('copy-btn-vi');
-      btnEn.textContent = 'Copied!';
+      const btnEn = document.getElementById('copy-btn-en');
       btnVi.textContent = 'Đã chép!';
+      btnEn.textContent = 'Copied!';
       setTimeout(() => {
-        btnEn.textContent = 'Copy Email';
         btnVi.textContent = 'Sao chép Email';
+        btnEn.textContent = 'Copy Email';
       }, 2000);
     }
 
