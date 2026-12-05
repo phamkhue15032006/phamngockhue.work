@@ -134,14 +134,11 @@
       gap: 2rem;
       align-items: center;
     }
-    .avatar-placeholder, .avatar-img {
+    .avatar-placeholder {
       width: 92px;
       height: 92px;
       border-radius: 50%;
       flex-shrink: 0;
-      object-fit: cover;
-    }
-    .avatar-placeholder {
       background: linear-gradient(145deg, #09090b, #3f3f46);
       color: #ffffff;
       display: flex;
@@ -297,45 +294,33 @@
     }
     .exp-list li { margin-bottom: 0.25rem; }
 
-    /* Định dạng bài viết chi tiết trong trang Dự án (Bậc 2) */
-    .case-header {
-      margin-bottom: 1.5rem;
-    }
-    .case-title {
-      font-size: 1.38rem;
-      font-weight: 700;
-      line-height: 1.35;
-      margin-bottom: 0.65rem;
-      letter-spacing: -0.015em;
-    }
+    /* Định dạng nội dung trong trang Dự án */
     .case-meta-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
-    .case-summary-box {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--text);
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
-      font-size: 0.93rem;
-      color: var(--muted);
-      margin-bottom: 1.25rem;
+    .case-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 1rem;
+      letter-spacing: -0.015em;
+    }
+    .article-body {
+      margin-top: 1.25rem;
     }
     .article-body h3 {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 700;
-      margin: 1.65rem 0 0.7rem;
+      margin: 1.4rem 0 0.65rem;
       color: var(--text);
-      padding-bottom: 0.35rem;
-      border-bottom: 1px solid #f4f4f5;
     }
     .article-body h4 {
       font-size: 0.96rem;
       font-weight: 700;
-      margin: 1.1rem 0 0.35rem;
+      margin: 1rem 0 0.35rem;
       color: var(--text);
     }
     .article-body p {
@@ -344,7 +329,7 @@
       margin-bottom: 0.85rem;
       text-align: justify;
     }
-    .article-body ul, .article-body ol {
+    .article-body ol {
       padding-left: 1.35rem;
       margin-bottom: 1rem;
       font-size: 0.94rem;
@@ -352,144 +337,30 @@
     }
     .article-body li {
       margin-bottom: 0.45rem;
+      text-align: justify;
     }
-    .table-wrap {
-      overflow-x: auto;
-      margin: 1rem 0 1.25rem;
+
+    /* Khung nhúng file PDF hợp đồng (Chặn tải xuống, in, chuột phải) */
+    .pdf-drawer {
+      display: none;
+      margin-top: 1.15rem;
       border: 1px solid var(--border);
       border-radius: 12px;
-    }
-    .legal-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      text-align: left;
-    }
-    .legal-table th {
-      background: var(--accent-soft);
-      font-weight: 700;
-      padding: 0.75rem 0.9rem;
-      border-bottom: 1px solid var(--border);
-      color: var(--text);
-    }
-    .legal-table td {
-      padding: 0.75rem 0.9rem;
-      border-bottom: 1px solid #f4f4f5;
-      vertical-align: top;
-      color: #27272a;
-    }
-    .legal-table tr:last-child td { border-bottom: none; }
-
-    /* Khung xem hợp đồng bảo vệ chống lưu, in, tải */
-    .contract-drawer {
-      display: none;
-      margin-top: 1.25rem;
-      border: 1px solid #d4d4d8;
-      border-radius: 14px;
-      background: #fafafa;
       overflow: hidden;
+      background: #f4f4f5;
+      -webkit-user-select: none;
+      user-select: none;
     }
-    .contract-drawer.open {
+    .pdf-drawer.open {
       display: block;
       animation: fadeIn 0.2s ease;
     }
-    .contract-toolbar {
-      background: #09090b;
-      color: #ffffff;
-      padding: 0.75rem 1.25rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      font-size: 0.84rem;
+    .pdf-frame {
+      width: 100%;
+      height: 640px;
+      border: none;
+      display: block;
     }
-    .contract-toolbar-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-weight: 600;
-    }
-    .contract-close-btn {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 0.3rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .contract-close-btn:hover { background: rgba(255, 255, 255, 0.24); }
-    .contract-viewer {
-      position: relative;
-      max-height: 560px;
-      overflow-y: auto;
-      padding: 2rem 2.25rem;
-      background: #ffffff;
-      color: #09090b;
-      font-size: 0.9rem;
-      line-height: 1.65;
-      /* Khóa chọn văn bản, copy, kéo thả */
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
-    }
-    .contract-watermark {
-      position: sticky;
-      top: 42%;
-      text-align: center;
-      pointer-events: none;
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: rgba(9, 9, 11, 0.055);
-      transform: rotate(-18deg);
-      z-index: 5;
-      height: 0;
-    }
-    .contract-doc-content {
-      position: relative;
-      z-index: 2;
-    }
-    .contract-doc-header {
-      text-align: center;
-      margin-bottom: 1.5rem;
-    }
-    .contract-doc-header p { margin-bottom: 0.25rem; }
-    .contract-article-title {
-      font-weight: 700;
-      margin-top: 1.25rem;
-      margin-bottom: 0.45rem;
-      text-transform: uppercase;
-      font-size: 0.92rem;
-    }
-    .contract-viewer p { margin-bottom: 0.5rem; text-align: justify; }
-    .contract-viewer ul { padding-left: 1.35rem; margin-bottom: 0.65rem; }
-    .contract-viewer li { margin-bottom: 0.3rem; }
-    .redacted-blank {
-      display: inline-block;
-      min-width: 90px;
-      border-bottom: 1px dashed #a1a1aa;
-      background: #f4f4f5;
-      color: #71717a;
-      font-size: 0.78rem;
-      padding: 0 0.4rem;
-      border-radius: 3px;
-      text-align: center;
-    }
-    .contract-sign-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-top: 2rem;
-      padding-top: 1rem;
-      border-top: 1px solid #e4e4e7;
-      text-align: center;
-    }
-    .print-blocked-notice { display: none; }
 
     /* Trạng thái để trống cho các trang Nghiên cứu, Bình luận */
     .empty-state {
@@ -531,14 +402,14 @@
       .cta-group { justify-content: center; }
       section.box { padding: 1.65rem 1.35rem; }
       .nav-inner { justify-content: center; }
-      .contract-viewer { padding: 1.35rem 1.15rem; }
+      .pdf-frame { height: 480px; }
     }
 
-    /* CẤU HÌNH IN / XUẤT PDF */
+    /* CẤU HÌNH IN / XUẤT PDF CV */
     @media print {
       @page { size: A4; margin: 12mm 14mm; }
       body { background: #ffffff !important; color: #09090b !important; font-size: 10.5pt; line-height: 1.45; }
-      .navbar, .cta-group, footer { display: none !important; }
+      .navbar, .cta-group, footer, .pdf-drawer { display: none !important; }
       .container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
       .hero, section.box {
         box-shadow: none !important;
@@ -552,20 +423,6 @@
       .avatar-placeholder { width: 70px !important; height: 70px !important; font-size: 1.25rem !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .print-contact-info { display: block !important; font-weight: 500; }
       .item-meta { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-
-      /* Chặn tuyệt đối việc in nội dung hợp đồng */
-      .contract-drawer, .contract-viewer, .contract-doc-content {
-        display: none !important;
-        visibility: hidden !important;
-      }
-      .print-blocked-notice {
-        display: block !important;
-        border: 1px solid #09090b;
-        padding: 1rem;
-        margin-top: 1rem;
-        font-weight: 600;
-        text-align: center;
-      }
     }
   </style>
 </head>
@@ -575,32 +432,27 @@
   <nav class="navbar">
     <div class="nav-inner">
       <div class="nav-menu" role="tablist">
-        <!-- 1. Giới thiệu -->
         <button class="nav-tab active" data-tab="about" onclick="switchPage('about')">
           <span data-lang="vi">Giới thiệu</span>
           <span data-lang="en">About</span>
         </button>
 
-        <!-- 2. Dự án -->
         <button class="nav-tab" data-tab="projects" onclick="switchPage('projects')">
           <span data-lang="vi">Dự án</span>
           <span data-lang="en">Projects</span>
         </button>
 
-        <!-- 3. Nghiên cứu -->
         <button class="nav-tab" data-tab="research" onclick="switchPage('research')">
           <span data-lang="vi">Nghiên cứu</span>
           <span data-lang="en">Research</span>
         </button>
 
-        <!-- 4. Bình luận / Commentary -->
         <button class="nav-tab" data-tab="commentary" onclick="switchPage('commentary')">
           <span data-lang="vi">Bình luận</span>
           <span data-lang="en">Commentary</span>
         </button>
       </div>
 
-      <!-- 5. Nút chọn English / Tiếng Việt -->
       <div class="lang-tabs" role="tablist" aria-label="Language Switcher">
         <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
         <button class="lang-btn active" id="btn-vi" onclick="setLang('vi')">Tiếng Việt</button>
@@ -611,11 +463,10 @@
   <div class="container">
 
     <!-- =========================================================
-         TRANG 1: GIỚI THIỆU (BẬC 1 — HIỂN THỊ MẶC ĐỊNH)
+         TRANG 1: GIỚI THIỆU (BẬC 1)
     ========================================================== -->
     <div id="page-about" class="page-view active">
       
-      <!-- Thông tin định danh -->
       <header class="hero">
         <div class="avatar-placeholder">PNK</div>
         <div class="hero-content">
@@ -678,11 +529,11 @@
         </div>
       </section>
 
-      <!-- 2. Dự án (Link trực tiếp sang tab Dự án - Bậc 2) -->
+      <!-- 2. Dự án -->
       <section class="box">
         <div class="section-header">
-          <h2 data-lang="vi">Dự án & Tư vấn pháp lý</h2>
-          <h2 data-lang="en">Projects & Legal Advisory</h2>
+          <h2 data-lang="vi">Dự án</h2>
+          <h2 data-lang="en">Projects</h2>
         </div>
 
         <div class="item-row">
@@ -694,15 +545,15 @@
             <span class="item-meta">2026</span>
           </div>
           <p class="item-desc" data-lang="vi">
-            Tư vấn cho Bên B (Đạo diễn sở hữu quyền tác phẩm đối với phim ngắn) với mục tiêu đưa phim ra thị trường quốc tế tại các liên hoan phim và triển lãm.
+            Tư vấn cho bên B (Đạo diễn sở hữu quyền tác phẩm đối với phim ngắn) mục tiêu đưa phim ra thị trường quốc tế tại các liên hoan phim, triển lãm.
           </p>
           <p class="item-desc" data-lang="en">
-            Advised Party B (Director and copyright owner of a short film) on structuring and negotiating contract terms to distribute the work at international film festivals and exhibitions.
+            Advised Party B (Director and copyright owner of a short film) on bringing the film to international markets at film festivals and exhibitions.
           </p>
         </div>
       </section>
 
-      <!-- 3. Nghiên cứu / Công bố (Link trực tiếp sang tab Nghiên cứu) -->
+      <!-- 3. Nghiên cứu / Công bố -->
       <section class="box">
         <div class="section-header">
           <h2 data-lang="vi">Nghiên cứu & Công bố</h2>
@@ -788,373 +639,110 @@
     <div id="page-projects" class="page-view">
       <section class="box" id="proj-item-1">
         <div class="section-header">
-          <h2 data-lang="vi">Hồ sơ Dự án & Tư vấn Pháp lý</h2>
-          <h2 data-lang="en">Legal Advisory Case Study</h2>
+          <h2 data-lang="vi">Dự án</h2>
+          <h2 data-lang="en">Projects</h2>
           <button class="btn btn-outline" onclick="switchPage('about')" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;">
             <span data-lang="vi">← Quay lại Giới thiệu</span>
             <span data-lang="en">← Back to About</span>
           </button>
         </div>
 
-        <div class="case-header">
-          <div class="case-meta-bar">
-            <span class="item-meta">2026</span>
-            <span class="item-meta" data-lang="vi">Sở hữu trí tuệ & Điện ảnh</span>
-            <span class="item-meta" data-lang="en">IP & Film Distribution</span>
-            <span class="item-meta" data-lang="vi">Đại diện tư vấn: Bên B (Đạo diễn)</span>
-            <span class="item-meta" data-lang="en">Client: Party B (Film Director)</span>
-          </div>
-
-          <h3 class="case-title" data-lang="vi">
-            Ý kiến tư vấn pháp lý Hợp đồng dịch vụ giám tuyển và tư vấn phát hành cho Bên B (Đạo diễn sở hữu tác phẩm)
-          </h3>
-          <h3 class="case-title" data-lang="en">
-            Legal Advisory Opinion: Curation and Distribution Advisory Services Agreement for Party B (Director & IP Owner)
-          </h3>
-
-          <div class="case-summary-box">
-            <p data-lang="vi" style="margin:0;">
-              <strong>Bối cảnh dự án:</strong> Hỗ trợ tư vấn đàm phán Hợp đồng dịch vụ giám tuyển và tư vấn phát hành cho Bên B (Đạo diễn sở hữu quyền tác giả đối với phim ngắn) nhằm đưa tác phẩm tiếp cận thị trường quốc tế thông qua các liên hoan phim và triển lãm nghệ thuật.
-            </p>
-            <p data-lang="en" style="margin:0;">
-              <strong>Project Context:</strong> Advised Party B (Director and copyright holder of a short film) in reviewing and negotiating a Curation and Distribution Advisory Services Agreement aimed at launching the film into international festivals and exhibitions.
-            </p>
-          </div>
-
-          <!-- Nút mở khung đọc hợp đồng bảo mật (Chỉ đọc, chặn lưu/in/tải) -->
-          <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;">
-            <button class="btn btn-primary" onclick="toggleContract()" id="btn-toggle-contract-vi" data-lang="vi">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              Xem văn bản hợp đồng (Chế độ chỉ đọc)
-            </button>
-            <button class="btn btn-primary" onclick="toggleContract()" id="btn-toggle-contract-en" data-lang="en">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              View Redacted Agreement (Read-Only)
-            </button>
-            <span style="font-size: 0.8rem; color: var(--muted);" data-lang="vi">
-              * Tài liệu đã ẩn thông tin định danh và khóa tính năng tải về / in ấn.
-            </span>
-            <span style="font-size: 0.8rem; color: var(--muted);" data-lang="en">
-              * Redacted document — downloading, printing, and copying are disabled.
-            </span>
-          </div>
-
-          <div class="print-blocked-notice">
-            [Tài liệu Hợp đồng bảo mật chỉ xem trực tuyến — Không được phép in hoặc lưu bản sao]
-          </div>
-
-          <!-- KHUNG ĐỌC HỢP ĐỒNG CHỈ ĐỌC (CHẶN LƯU, IN, TẢI, COPY) -->
-          <div class="contract-drawer" id="contract-drawer" oncontextmenu="return false;" oncopy="return false;" oncut="return false;" ondragstart="return false;">
-            <div class="contract-toolbar">
-              <span class="contract-toolbar-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                <span data-lang="vi">CHẾ ĐỘ CHỈ ĐỌC — ĐÃ KHÓA TẢI VỀ, IN & SAO CHÉP</span>
-                <span data-lang="en">READ-ONLY VIEW — DOWNLOAD, PRINT & COPY DISABLED</span>
-              </span>
-              <button class="contract-close-btn" onclick="toggleContract()">
-                <span data-lang="vi">Đóng văn bản ×</span>
-                <span data-lang="en">Close ×</span>
-              </button>
-            </div>
-
-            <div class="contract-viewer" id="contract-viewer">
-              <div class="contract-watermark">TÀI LIỆU THAM KHẢO — PHẠM NGỌC KHUE PORTFOLIO</div>
-              <div class="contract-doc-content">
-                <div class="contract-doc-header">
-                  <p><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong></p>
-                  <p><strong>Độc lập – Tự do – Hạnh phúc</strong></p>
-                  <p style="margin-top: 0.75rem; font-size: 1.05rem;"><strong>HỢP ĐỒNG DỊCH VỤ GIÁM TUYỂN VÀ TƯ VẤN PHÁT HÀNH</strong></p>
-                  <p>(Số: <span class="redacted-blank">Đã ẩn</span> /2026/HDDV-<span class="redacted-blank">Đã ẩn</span>)</p>
-                </div>
-
-                <p><strong>Căn cứ:</strong></p>
-                <ul>
-                  <li>Bộ luật Dân sự số 91/2015/QH13;</li>
-                  <li>Luật Thương mại số 36/2005/QH11;</li>
-                  <li>Luật Sở hữu trí tuệ số 50/2005/QH11 (sửa đổi, bổ sung năm 2022);</li>
-                  <li>Luật Điện ảnh số 05/2022/QH15;</li>
-                  <li>Nhu cầu và năng lực hợp tác giữa các bên.</li>
-                </ul>
-
-                <p>Hôm nay, ngày ... tháng ... năm 2026, tại TP. Hồ Chí Minh, chúng tôi gồm:</p>
-                <p><strong>BÊN A: CÔNG TY TNHH <span class="redacted-blank">Đã ẩn thông tin</span></strong></p>
-                <ul>
-                  <li>Thương hiệu vận hành: <span class="redacted-blank">Đã ẩn</span> GROUP</li>
-                  <li>Đại diện: <span class="redacted-blank">Đã ẩn</span> — Chức vụ: Giám đốc điều hành (CEO)</li>
-                  <li>Địa chỉ: <span class="redacted-blank">Đã ẩn</span> | TP. Hồ Chí Minh — MST: <span class="redacted-blank">Đã ẩn</span></li>
-                </ul>
-
-                <p><strong>BÊN B: NHÀ LÀM PHIM / ĐƠN VỊ SỞ HỮU IP</strong></p>
-                <ul>
-                  <li>Đại diện: <span class="redacted-blank">Đã ẩn thông tin</span> — Chức vụ: <span class="redacted-blank">Đạo diễn</span></li>
-                  <li>Địa chỉ: <span class="redacted-blank">Đã ẩn</span> — MST/CCCD: <span class="redacted-blank">Đã ẩn</span> — Email: <span class="redacted-blank">Đã ẩn</span></li>
-                  <li>Thông tin Tác phẩm: Tên phim / Thể loại / Thời lượng / Độ phân giải / Năm sản xuất: <span class="redacted-blank">Đã ẩn chi tiết</span></li>
-                </ul>
-
-                <div class="contract-article-title">ĐIỀU 1: GIẢI THÍCH TỪ NGỮ VÀ ĐỊNH NGHĨA TÀI CHÍNH</div>
-                <p><strong>1.1. Tác phẩm (IP):</strong> Là phim, nội dung video, tư liệu hình ảnh/âm thanh và toàn bộ quyền sở hữu trí tuệ liên quan do Bên B sở hữu hợp pháp hoặc có quyền khai thác, phân phối hợp pháp theo quy định của pháp luật Việt Nam và quốc tế.</p>
-                <p><strong>1.2. Doanh thu thuần (Net Revenue):</strong> Là khoản tiền thực tế ghi có (Net Cash) vào tài khoản ngân hàng của Bên A từ các Nền tảng hoặc Đối tác phân phối sau khi đã khấu trừ toàn bộ các chi phí vận hành từ bên thứ ba, bao gồm nhưng không giới hạn ở: (i) Phí Nền tảng/Hệ thống; (ii) Thuế khấu trừ tại nguồn, thuế GTGT và các nghĩa vụ thuế khác; (iii) Phí Aggregator & Kỹ thuật; (iv) Phí phân phối trung gian (Distributor/Sales Agent Fee); (v) Phí giao dịch ngân hàng và phí ngân hàng trung gian (Correspondent bank).</p>
-                <p><strong>1.3. Thời điểm ghi nhận doanh thu:</strong> Doanh thu chỉ được xác lập và đưa vào diện phân chia khi thỏa mãn đồng thời hai điều kiện: Tiền đã thực tế được ngân hàng của Bên A báo có (Cleared funds); và Bên A nhận được báo cáo đối soát (Statement/Reporting) chi tiết từ Nền tảng/Đối tác phân phối tương ứng với khoản tiền đó.</p>
-
-                <div class="contract-article-title">ĐIỀU 2: PHẠM VI DỊCH VỤ</div>
-                <p><strong>2.1. Giám tuyển nội dung (Curation Executive Service):</strong> Bên A thực hiện quy trình giám tuyển chuyên môn nhằm nâng cao giá trị thương mại cho Tác phẩm, bao gồm: thẩm định chuyên sâu chất lượng nội dung, kỹ thuật và khả năng khai thác thương mại; đề xuất tối ưu hóa cấu trúc kể chuyện (storytelling), định dạng (format) và độ tương thích thị trường (market fit); kiểm soát và chuẩn hóa bộ hồ sơ phát hành (Delivery Kit) theo tiêu chuẩn quốc tế.</p>
-                <p><strong>2.2. Quản trị chiến lược phát hành (Distribution Management):</strong> Định vị phân khúc khán giả và thị trường mục tiêu; xây dựng lộ trình phát hành tổng thể (Nền tảng OTT, Liên hoan phim, Chợ dự án/Marketplace...); đặc quyền đề xuất Tác phẩm vào hệ thống đối tác chiến lược của Bên A.</p>
-                <p><strong>2.3. Kết nối, Đại diện và Đàm phán:</strong> Bên A đóng vai trò đại diện chuyên môn giới thiệu Tác phẩm đến các bộ phận thu mua nội dung (Acquisition) và đối tác phân phối toàn cầu; thay mặt Bên B tham gia đàm phán các điều khoản thương mại với bên thứ ba (khi được Bên B ủy quyền bằng văn bản hoặc xác nhận qua hệ thống).</p>
-
-                <div class="contract-article-title">ĐIỀU 3: CAM KẾT MỨC ĐỘ DỊCH VỤ (SLA) VÀ GIỚI HẠN TRÁCH NHIỆM</div>
-                <p><strong>3.1. Thời gian phản hồi yêu cầu (SLA):</strong> Tối đa 48 giờ làm việc kể từ khi nhận được thông tin qua Email hoặc hệ thống chỉ định.</p>
-                <p><strong>3.2. Thời gian thẩm định và Giám tuyển:</strong> Tối đa 10 ngày làm việc tính từ thời điểm Bên B cung cấp đầy đủ hồ sơ dự án và bản phim (Screener) đúng quy chuẩn kỹ thuật.</p>
-                <p><strong>3.3. Giới hạn trách nhiệm và Loại trừ bảo đảm:</strong> Bên A không cam kết và không chịu trách nhiệm về mức doanh thu thực tế, hiệu quả khai thác thương mại, chỉ số người xem hoặc mức độ thành công chung của Tác phẩm. Quyết định cuối cùng về việc chấp nhận, từ chối hoặc thời điểm phát hành thuộc về thẩm quyền của Nền tảng/Đối tác phân phối (Bên thứ ba).</p>
-
-                <div class="contract-article-title">ĐIỀU 4: THỜI HẠN HỢP ĐỒNG</div>
-                <p><strong>4.1. Thời hạn hợp đồng:</strong> Có thời hạn 05 năm kể từ ngày ký. Tự động gia hạn theo từng năm nếu trong vòng 30 ngày trước khi hết hạn hai bên không có thông báo chấm dứt bằng văn bản và vẫn phát sinh hoạt động đối soát doanh thu.</p>
-                <p><strong>4.2. Thời hạn hiệu lực đối với Tác phẩm cụ thể:</strong> Tính theo Thời hạn cam kết tối thiểu (Minimum Term) của Nền tảng phát hành hoặc thỏa thuận tại Phụ lục, nhưng không ngắn hơn thời hạn quy định tại Khoản 4.1.</p>
-                <p><strong>4.4. Hiệu lực sau khi chấm dứt:</strong> Các điều khoản về Phân chia doanh thu (Điều 7) và Bảo mật thông tin vẫn có hiệu lực đối với các khoản doanh thu phát sinh từ các hợp đồng phát hành đã ký kết trong thời gian hợp đồng này còn hiệu lực.</p>
-
-                <div class="contract-article-title">ĐIỀU 5: NGƯỜI ĐƯỢC CHỈ ĐỊNH QUẢN LÝ DỰ ÁN</div>
-                <p><strong>5.1 & 5.2. Đầu mối nhân sự & Tài khoản nhận doanh thu:</strong> <span class="redacted-blank">Đã ẩn toàn bộ thông tin họ tên, SĐT, email, số tài khoản ngân hàng</span>.</p>
-                <p><strong>5.3. Nguyên tắc giao tiếp và Xác nhận:</strong> Mọi xác nhận qua Email chỉ định hoặc hệ thống được coi là văn bản có giá trị pháp lý ràng buộc. Thay đổi nhân sự đầu mối hoặc tài khoản nhận doanh thu phải thông báo trước ít nhất 03 ngày làm việc.</p>
-
-                <div class="contract-article-title">ĐIỀU 6: TÍNH ĐỘC QUYỀN VÀ BẢO VỆ GIAO DỊCH</div>
-                <p><strong>6.1. Hình thức hợp tác:</strong> Không độc quyền (Non-exclusive).</p>
-                <p><strong>6.2. Cam kết không vi phạm phạm vi tiếp cận (Non-Circumvention):</strong> Bên B cam kết không trực tiếp hoặc gián tiếp ký kết, đàm phán hoặc khai thác Tác phẩm với bất kỳ Nền tảng hoặc Đối tác nào mà Bên A đã thực hiện một trong các hành động: Tiếp cận (gửi thông tin dự án, chào hàng, họp sơ bộ); Giới thiệu (đưa vào Curated Listing); hoặc Đang đàm phán.</p>
-                <p><strong>6.3 & 6.4. Cơ sở xác định và Chế tài:</strong> Căn cứ trên Nhật ký hệ thống (Activity Log). Nếu vi phạm Khoản 6.2, Bên B vẫn phải thanh toán vô điều kiện cho Bên A 25% Doanh thu thuần cho toàn bộ vòng đời của Tác phẩm trên Nền tảng đó.</p>
-
-                <div class="contract-article-title">ĐIỀU 7: PHÂN CHIA DOANH THU, THANH TOÁN VÀ QUYỀN KIỂM TOÁN</div>
-                <p><strong>7.1. Tỷ lệ phân chia:</strong> Doanh thu thuần (Net Revenue) được phân chia theo tỷ lệ: <strong>Bên A: 25%</strong> — <strong>Bên B (Filmmaker): 75%</strong>.</p>
-                <p><strong>7.2. Kịch bản 1 (Ưu tiên):</strong> Nền tảng thanh toán 100% doanh thu cho Bên A; Bên A đối soát và chuyển 75% cho Bên B theo quy trình tại Điều 7.4.</p>
-                <p><strong>7.3. Kịch bản 2:</strong> Nền tảng thanh toán trực tiếp cho Bên B: Bên B gửi báo cáo đối soát trong 03 ngày làm việc và chuyển khoản 25% phí dịch vụ cho Bên A trong 07 ngày làm việc. Chậm thanh toán chịu lãi suất 0,05%/ngày.</p>
-                <p><strong>7.4 & 7.5. Tỷ giá và Quyền giám sát:</strong> Quy đổi VNĐ theo tỷ giá bán ra chuyển khoản của Vietcombank. Bên A có quyền truy cập Read-only vào Dashboard quản trị của Tác phẩm; nếu Bên B che giấu doanh thu phải bồi thường gấp 03 lần giá trị doanh thu che giấu.</p>
-
-                <div class="contract-article-title">ĐIỀU 8: TRÁCH NHIỆM, CAM KẾT VÀ BẢO ĐẢM CỦA BÊN B</div>
-                <p>Bên B bảo đảm quyền sở hữu và quyền khai thác hợp pháp đối với IP; cam kết không vi phạm thỏa thuận với bên thứ ba; tự chịu trách nhiệm xin cấp Giấy phép phổ biến/phân loại phim; và cam kết bồi hoàn toàn diện (Indemnification), chi trả án phí, phí luật sư cho Bên A nếu phát sinh tranh chấp bản quyền hoặc nội dung.</p>
-
-                <div class="contract-article-title">ĐIỀU 9: MIỄN TRỪ TRÁCH NHIỆM</div>
-                <p>Bên A được miễn trừ trách nhiệm đối với sự cố kỹ thuật hoặc thay đổi thuật toán/chính sách từ Nền tảng; sai lệch thông tin hoặc chậm trễ hồ sơ từ Bên B. Trách nhiệm bồi thường tối đa của Bên A trong mọi trường hợp không vượt quá tổng phí dịch vụ thực tế Bên A nhận được từ Tác phẩm đó trong vòng 06 tháng gần nhất; loại trừ thiệt hại gián tiếp.</p>
-
-                <div class="contract-article-title">ĐIỀU 10: BẢO MẬT THÔNG TIN</div>
-                <p>Hai bên cam kết giữ bí mật tuyệt đối toàn bộ thông tin dự án, kịch bản, bản phim, danh sách đối tác và số liệu doanh thu trong suốt thời hạn hợp tác và kéo dài thêm 05 năm sau khi chấm dứt hợp đồng.</p>
-
-                <div class="contract-article-title">ĐIỀU 11: SỰ KIỆN BẤT KHẢ KHÁNG (FORCE MAJEURE)</div>
-                <p>Bao gồm thiên tai, dịch bệnh, chiến tranh, tấn công mạng quy mô lớn và các trường hợp đặc thù ngành phát hành (thay đổi đột ngột chính sách kiểm duyệt điện ảnh, nền tảng quốc tế bị chặn tại Việt Nam). Thông báo trong vòng 03 ngày làm việc; nếu kéo dài quá 90 ngày mỗi bên có quyền đơn phương chấm dứt hợp đồng.</p>
-
-                <div class="contract-article-title">ĐIỀU 12: RÚT PHIM VÀ CHẤM DỨT HỢP ĐỒNG</div>
-                <p>Bên B chỉ được yêu cầu rút Tác phẩm khi đã phát hành tối thiểu 06 tháng, báo trước 30 ngày, hoàn tất nghĩa vụ tài chính và phải tuân thủ Thời hạn tối thiểu (Minimum Term) mà Bên A đã ký với Nền tảng. Hợp đồng chấm dứt khi hết hạn, theo thỏa thuận chung hoặc đơn phương chấm dứt do vi phạm nghiêm trọng không khắc phục trong 15 ngày.</p>
-
-                <div class="contract-article-title">ĐIỀU 13: ĐIỀU KHOẢN CHỐNG VƯỢT MẶT (NON-CIRCUMVENTION)</div>
-                <p>Trong thời hạn hợp đồng và 03 năm sau khi chấm dứt, Bên B không được trực tiếp hoặc gián tiếp giao dịch với bất kỳ đối tác nào do Bên A giới thiệu hoặc tiếp cận. Nếu vi phạm, Bên B phải thanh toán ngay 25% Doanh thu thuần phát sinh từ giao dịch vượt mặt và chịu phạt vi phạm tương đương [X.000.000] VNĐ hoặc 10% giá trị hợp đồng (tùy số nào cao hơn). Bên A có quyền truy thu không giới hạn thời điểm phát hiện.</p>
-
-                <div class="contract-article-title">ĐIỀU 14: ĐIỀU KHOẢN CHUNG</div>
-                <p>Điều chỉnh theo pháp luật Việt Nam. Tranh chấp không thương lượng được trong 30 ngày sẽ đưa ra Tòa án nhân dân có thẩm quyền tại TP. Hồ Chí Minh. Nhật ký hệ thống (Activity Log) và Email chỉ định được công nhận là chứng cứ điện tử có giá trị pháp lý trực tiếp.</p>
-
-                <div class="contract-sign-grid">
-                  <div>
-                    <p><strong>ĐẠI DIỆN BÊN A</strong></p>
-                    <p style="font-size: 0.82rem; color: var(--muted);">(Đã ẩn chữ ký & con dấu)</p>
-                  </div>
-                  <div>
-                    <p><strong>ĐẠI DIỆN BÊN B</strong></p>
-                    <p style="font-size: 0.82rem; color: var(--muted);">(Đã ẩn chữ ký)</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <!-- Mục nhỏ chỉ ghi năm và Tư vấn pháp lý -->
+        <div class="case-meta-bar">
+          <span class="item-meta">2026</span>
+          <span class="item-meta" data-lang="vi">Tư vấn pháp lý</span>
+          <span class="item-meta" data-lang="en">Legal Advisory</span>
         </div>
 
-        <!-- NỘI DUNG BÀI PHÂN TÍCH TƯ VẤN PHÁP LÝ (TIẾNG VIỆT) -->
-        <div class="article-body" data-lang="vi">
-          <h3>I. Xác định quan hệ pháp luật điều chỉnh</h3>
-          <p>
-            Hiện nay, Việt Nam chưa có một quy định cụ thể điều chỉnh độc lập cho Hợp đồng giám tuyển (Curatorial Agreement); bản chất của hợp đồng này là hợp đồng cung ứng dịch vụ thương mại hỗn hợp, giao thoa giữa hoạt động xúc tiến thương mại, ủy quyền đại diện và khai thác quyền sở hữu trí tuệ. Bên cạnh đó, đối tượng của hợp đồng là dịch vụ chuyên môn giám tuyển, tư vấn và hỗ trợ quảng bá, tiếp cận thị trường điện ảnh quốc tế cho tác phẩm nghệ thuật (phim ngắn/phim tài liệu thuộc quyền sở hữu của cá nhân). Do đó, quan hệ pháp luật này chịu sự điều chỉnh đồng thời của bốn nhóm quy phạm pháp luật Việt Nam:
-          </p>
-          <ol>
-            <li><strong>Bộ luật Dân sự năm 2015:</strong> Đóng vai trò là luật chung điều chỉnh nguyên tắc giao kết, thực hiện hợp đồng, phạm vi ủy quyền dân sự, nghĩa vụ trả lãi chậm thanh toán và trách nhiệm bồi thường thiệt hại ngoài hợp đồng.</li>
-            <li><strong>Luật Thương mại năm 2005:</strong> Điều chỉnh bản chất của hoạt động cung ứng dịch vụ thương mại (giám tuyển, tư vấn chiến lược phát hành), quan hệ đại diện cho thương nhân (khi Bên A thay mặt Bên B tiếp cận và đàm phán thương mại với bên thứ ba) cũng như các chế tài phạt vi phạm và bồi thường thiệt hại trong kinh doanh.</li>
-            <li><strong>Luật Sở hữu trí tuệ năm 2005 (sửa đổi, bổ sung năm 2025):</strong> Điều chỉnh quyền tác giả và quyền liên quan đối với tác phẩm điện ảnh, quyền phân phối, truyền đạt tác phẩm đến công chúng và giới hạn phạm vi li-xăng (chuyển giao quyền sử dụng) tác phẩm cho các nền tảng phát hành.</li>
-            <li><strong>Luật Điện ảnh năm 2022:</strong> Điều chỉnh điều kiện phổ biến phim, phân loại phim, thủ tục cấp Giấy phép phân loại phim và trách nhiệm tuân thủ quy định kiểm duyệt nội dung khi phát hành phim tại Việt Nam hoặc trên không gian mạng.</li>
-          </ol>
+        <!-- Nút Xem văn bản hợp đồng (nhúng file PDF gốc, chặn tải về) -->
+        <div>
+          <button class="btn btn-primary" onclick="toggleContract()" data-lang="vi">
+            Xem văn bản hợp đồng
+          </button>
+          <button class="btn btn-primary" onclick="toggleContract()" data-lang="en">
+            View Contract
+          </button>
+        </div>
 
-          <h3>II. Đối tượng của hợp đồng</h3>
-          <p>Đối tượng của hợp đồng mang cấu trúc kép, tách bạch rõ ràng giữa dịch vụ chuyên môn của bên cung ứng và tài sản trí tuệ thuộc quyền định đoạt của chủ sở hữu:</p>
-          <ul>
-            <li><strong>Đối tượng trực tiếp (Hành vi cung ứng dịch vụ của Bên A):</strong> Gồm ba nhóm công việc cốt lõi: (i) Giám tuyển nội dung, thẩm định kỹ thuật, tư vấn tối ưu cấu trúc kể chuyện (<em>storytelling</em>) và chuẩn hóa bộ hồ sơ phát hành (<em>Delivery Kit</em>) theo tiêu chuẩn quốc tế; (ii) Hoạch định chiến lược phân phối, định vị phân khúc khán giả và lựa chọn mô hình phát hành trên các nền tảng OTT, liên hoan phim hoặc chợ dự án; và (iii) Kết nối, đại diện giới thiệu tác phẩm và đàm phán điều khoản thương mại với các bên thu mua nội dung.</li>
-            <li><strong>Đối tượng gián tiếp / Tài sản cơ sở (Tác phẩm – IP của Bên B):</strong> Là bộ phim, nội dung video, tư liệu hình ảnh, âm thanh và toàn bộ quyền sở hữu trí tuệ liên quan thuộc quyền sở hữu hợp pháp của Bên B. Hợp đồng này không chuyển nhượng quyền sở hữu IP cho Bên A; Bên A chỉ đóng vai trò trung gian tiếp thị và đại diện thương mại trong phạm vi được ủy quyền.</li>
-          </ul>
+        <!-- Khung hiển thị trực tiếp file PDF của bạn -->
+        <div class="pdf-drawer" id="pdf-drawer" oncontextmenu="return false;">
+          <object
+            class="pdf-frame"
+            data="hop-dong-giam-tuyen.pdf#toolbar=0&navpanes=0&scrollbar=1"
+            type="application/pdf"
+            oncontextmenu="return false;">
+            <iframe
+              class="pdf-frame"
+              src="hop-dong-giam-tuyen.pdf#toolbar=0&navpanes=0&scrollbar=1"
+              oncontextmenu="return false;">
+            </iframe>
+          </object>
+        </div>
+
+        <!-- Nội dung đúng nguyên văn từ ảnh của bạn (Tiếng Việt) -->
+        <div class="article-body" data-lang="vi">
+          <h3 class="case-title" style="border:none; margin-top: 0.25rem;">
+            Ý KIẾN TƯ VẤN PHÁP LÝ HỢP ĐỒNG DỊCH VỤ GIÁM TUYỂN VÀ TƯ VẤN PHÁT HÀNH CHO BÊN B (ĐẠO DIỄN SỞ HỮU TÁC PHẨM)
+          </h3>
+
+          <p>
+            Hiện nay, Việt Nam chưa có một quy định cụ thể điều chỉnh độc lập cho Hợp đồng giám tuyển (Curatorial Agreement); bản chất của hợp đồng này là hợp đồng cung ứng dịch vụ. Bên cạnh đó, đối tượng của hợp đồng là dịch vụ chuyên môn giám tuyển, tư vấn và hỗ trợ quảng bá, tiếp cận thị trường điện ảnh quốc tế tác phẩm nghệ thuật, cụ thể là phim ngắn/phim tài liệu thuộc quyền sở hữu của cá nhân. Do đó, quan hệ pháp luật này chịu sự điều chỉnh của các nhóm quy phạm pháp luật Việt Nam:
+          </p>
+
+          <ol>
+            <li>Bộ Luật Dân sự năm 2015: Đóng vai trò là luật chung điều chỉnh nguyên tắc giao kết, thực hiện hợp đồng, phạm vi ủy quyền dân sự, nghĩa vụ trả lãi chậm thanh toán và trách nhiệm bồi thường thiệt hại ngoài hợp đồng.</li>
+            <li>Luật Thương mại năm 2005: Điều chỉnh bản chất của hoạt động cung ứng dịch vụ thương mại (giám tuyển, tư vấn chiến lược phát hành), quan hệ đại diện cho thương nhân (khi Bên A thay mặt Bên B tiếp cận và đàm phán thương mại với bên thứ ba) cũng như các chế tài phạt vi phạm và bồi thường thiệt hại trong kinh doanh.</li>
+            <li>Luật Sở hữu trí tuệ năm 2005 (sửa đổi bổ sung năm 2025): Điều chỉnh quyền tác giả và quyền liên quan đối với tác phẩm điện ảnh, quyền phân phối, truyền đạt tác phẩm đến công chúng và giới hạn phạm vi li-xăng (chuyển giao quyền sử dụng) tác phẩm cho các nền tảng phát hành.</li>
+            <li>Luật Điện ảnh năm 2022: Điều chỉnh điều kiện phổ biến phim, phân loại phim, thủ tục cấp Giấy phép phân loại phim và trách nhiệm tuân thủ quy định kiểm duyệt nội dung khi phát hành phim tại Việt Nam hoặc trên không gian mạng.</li>
+          </ol>
 
           <h3>III. Đánh giá các rủi ro pháp lý trọng yếu đối với Bên B</h3>
 
-          <h4>1. Công thức khấu trừ “Doanh thu thuần” không được giới hạn</h4>
+          <h4>1. Công thức khấu trừ “Doanh thu thuần” không được giới hạn.</h4>
           <p>
-            Tại Điều 1.2, <em>Doanh thu thuần</em> làm căn cứ chia tỷ lệ 75% cho Bên B được xác định là số tiền thực nhận sau khi Bên A khấu trừ toàn bộ chi phí vận hành từ bên thứ ba với cụm từ mở rộng <em>“bao gồm nhưng không giới hạn ở...”</em>. Danh mục khấu trừ không chỉ gồm thuế khấu trừ tại nguồn hay phí nền tảng mà còn bao gồm phí <em>Aggregator</em> và phí phân phối trung gian (<em>Sales Agent Fee</em>). Nếu Bên A đẩy tác phẩm qua nhiều tầng trung gian trước khi đến nền tảng phát hành cuối cùng, phần doanh thu còn lại trước khi chia cho Bên B có thể bị cắt giảm đáng kể mà Bên B không có cơ chế kiểm soát trần chi phí.
+            Tại Điều 1.2, <em>Doanh thu thuần</em> làm căn cứ chia tỷ lệ 75% cho Bên B được xác định là số tiền thực nhận sau khi Bên A khấu trừ toàn bộ chi phí vận hành từ bên thứ ba với cụm từ mở rộng <em>"bao gồm nhưng không giới hạn ở..."</em>. Danh mục khấu trừ không chỉ gồm thuế khấu trừ tại nguồn hay phí nền tảng mà còn bao gồm phí <em>Aggregator</em> và phí phân phối trung gian (<em>Sales Agent Fee</em>). Nếu Bên A đẩy tác phẩm qua nhiều tầng trung gian trước khi đến nền tảng phát hành cuối cùng, phần doanh thu còn lại trước khi chia cho Bên B có thể bị cắt giảm đáng kể mà Bên B không có cơ chế kiểm soát trần chi phí.
           </p>
 
-          <h4>2. Sự mất cân xứng về cam kết nghĩa vụ</h4>
+          <h4>2. Cam kết nghĩa vụ</h4>
           <p>
-            Bên A được hưởng tỷ lệ 25% trên doanh thu thuần, nhưng Điều 3.3 lại loại trừ hoàn toàn trách nhiệm của Bên A đối với hiệu quả thương mại, mức doanh thu thực tế hay khả năng tác phẩm được nền tảng lựa chọn. Đồng thời, Điều 2.3 trao quyền cho Bên A đại diện đàm phán thương mại nhưng lại thiếu cơ chế bắt buộc Bên A phải xin phê duyệt bằng văn bản của Bên B về mức giá bản quyền tối thiểu (<em>Minimum Guarantee</em>) hoặc phạm vi lãnh thổ cấp phép trước khi chốt giao dịch với đối tác.
+            Bên A được hưởng tỷ lệ 25% trên doanh thu thuần, nhưng Điều 3.3 lại loại trừ hoàn toàn trách nhiệm của Bên A đối với hiệu quả thương mại, mức doanh thu thực tế hay khả năng tác phẩm được nền tảng lựa chọn. Đồng thời, Điều 2.3 trao quyền cho Bên A đại diện đàm phán thương mại nhưng lại thiếu cơ chế bắt buộc Bên A phải xin phê...
           </p>
-
-          <h4>3. Thời hạn hợp đồng kéo dài và cơ chế “khóa” tác phẩm khó rút lui</h4>
-          <p>
-            Điều 4.1 ấn định thời hạn hợp đồng mặc định lên tới 05 năm kèm cơ chế tự động gia hạn từng năm nếu không thông báo chấm dứt trước 30 ngày. Khi Bên B muốn rút phim theo Điều 12, ngoài điều kiện phải chờ đủ 06 tháng phát hành và báo trước 30 ngày, Bên B còn bị ràng buộc bởi <em>Thời hạn cam kết tối thiểu (Minimum Term)</em> mà Bên A đã ký với nền tảng, có thể kéo dài vượt quá cả thời hạn 05 năm của hợp đồng gốc (Điều 4.2).
-          </p>
-
-          <h4>4. “Không độc quyền” trên danh nghĩa nhưng “Độc quyền ngầm” trên thực tế</h4>
-          <p>
-            Mặc dù Điều 6.1 tuyên bố hợp tác <em>Không độc quyền (Non-exclusive)</em>, Điều 6.2 lại cấm Bên B trực tiếp hoặc gián tiếp giao dịch với bất kỳ đối tác nào mà Bên A từng <em>“gửi thông tin dự án, chào hàng hoặc thực hiện cuộc gọi sơ bộ”</em>. Kèm theo thời hạn ràng buộc sau chấm dứt hợp đồng kéo dài thêm 03 năm tại Điều 13.2, Bên B có thể bị trói buộc lên tới 08 năm đối với các liên hoan phim, triển lãm và nền tảng tiềm năng nhất.
-          </p>
-
-          <h4>5. Chế tài vi phạm và nghĩa vụ thanh toán bất bình đẳng</h4>
-          <p>
-            Hợp đồng đặt ra chế tài nặng dành riêng cho Bên B: chậm trả tiền chịu lãi 0,05%/ngày, che giấu doanh thu bị phạt gấp 03 lần, vi phạm chống vượt mặt bị áp dụng đồng thời cả phạt vi phạm lẫn bồi thường 25% doanh thu. Ngược lại, trong kịch bản ưu tiên (Điều 7.2) khi Bên A thu hộ 100% tiền từ nền tảng, hợp đồng bỏ trống thời hạn bao nhiêu ngày Bên A phải chuyển trả 75% cho Bên B và không có chế tài phạt chậm trả đối với Bên A.
-          </p>
-
-          <h4>6. Quyền giám sát và kiểm toán một chiều</h4>
-          <p>
-            Điều 7.5 chỉ cho phép Bên A truy cập chế độ xem (<em>Read-only</em>) vào Dashboard của Bên B để đối soát doanh thu, trong khi không quy định quyền của Bên B được tiếp cận báo cáo đối soát gốc (<em>Original Statement</em>) từ nền tảng hay quyền kiểm toán độc lập sổ sách của Bên A.
-          </p>
-
-          <h4>7. Giới hạn bồi thường thiệt hại quá thấp đối với Bên A</h4>
-          <p>
-            Trong khi Bên B gánh nghĩa vụ bồi hoàn toàn diện (<em>Indemnification</em> tại Điều 8.4, bao gồm cả án phí và phí luật sư), Điều 9.3 lại giới hạn tổng mức bồi thường tối đa của Bên A chỉ bằng số phí dịch vụ thực tế Bên A nhận được trong 06 tháng gần nhất. Nếu Bên A làm rò rỉ bản phim gốc (<em>Screener</em>) chưa công chiếu ra mạng, mức trần bồi thường này không đủ bù đắp thiệt hại cho nhà làm phim.
-          </p>
-
-          <h3>IV. Đề xuất phương án đàm phán sửa đổi dành cho Bên B</h3>
-          <div class="table-wrap">
-            <table class="legal-table">
-              <thead>
-                <tr>
-                  <th style="width: 22%;">Điều khoản</th>
-                  <th style="width: 48%;">Nội dung đề xuất sửa đổi cụ thể</th>
-                  <th style="width: 30%;">Mục tiêu bảo vệ Bên B</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Điều 1.2</strong><br>(Doanh thu thuần)</td>
-                  <td>Loại bỏ cụm từ <em>“nhưng không giới hạn ở”</em>; quy định mọi chi phí trung gian (<em>Aggregator, Sales Agent</em>) phải có chứng từ hợp lệ và được Bên B chấp thuận bằng văn bản trước khi khấu trừ.</td>
-                  <td>Ngăn chặn rủi ro doanh thu bị chia nhỏ qua nhiều tầng trung gian ngoài tầm kiểm soát.</td>
-                </tr>
-                <tr>
-                  <td><strong>Điều 2.3</strong><br>(Đại diện đàm phán)</td>
-                  <td>Bổ sung điều kiện tiên quyết: Bên A chỉ được chốt thỏa thuận phát hành với bên thứ ba sau khi Bên B phê duyệt bằng văn bản/email về mức giá, lãnh thổ và thời hạn cấp phép.</td>
-                  <td>Giữ quyền tự quyết của Đạo diễn đối với giá trị và lộ trình khai thác tác phẩm.</td>
-                </tr>
-                <tr>
-                  <td><strong>Điều 4.1</strong><br>(Thời hạn hợp đồng)</td>
-                  <td>Rút ngắn thời hạn hợp đồng từ 05 năm xuống còn <strong>01 – 02 năm</strong>; bãi bỏ cơ chế tự động gia hạn, thay bằng gia hạn theo thỏa thuận văn bản.</td>
-                  <td>Tránh tình trạng phim bị “đóng băng” quá lâu nếu Bên A không tìm được đầu ra hiệu quả.</td>
-                </tr>
-                <tr>
-                  <td><strong>Điều 6.2 & 13.2</strong><br>(Chống vượt mặt)</td>
-                  <td>Chỉ tính là đối tác bảo vệ khi Bên A chứng minh được có phản hồi thương thảo thực chất từ đối tác (không tính email chào hàng đại trà); giới hạn danh sách tối đa 05–10 đối tác tại Phụ lục và rút ngắn thời hạn ràng buộc sau chấm dứt từ 03 năm xuống <strong>06 – 12 tháng</strong>.</td>
-                  <td>Bảo đảm đúng bản chất hợp tác <em>Không độc quyền</em>, giữ không gian tự do khai thác cho Bên B.</td>
-                </tr>
-                <tr>
-                  <td><strong>Điều 7.2 & 7.5</strong><br>(Thanh toán & Đối soát)</td>
-                  <td>Ấn định thời hạn Bên A phải gửi báo cáo gốc từ nền tảng và chuyển 75% doanh thu cho Bên B trong vòng <strong>07 – 15 ngày làm việc</strong> (chịu lãi chậm trả 0,05%/ngày tương ứng); bổ sung quyền của Bên B được kiểm tra báo cáo gốc của nền tảng.</td>
-                  <td>Tạo sự bình đẳng về nghĩa vụ tài chính và minh bạch tuyệt đối trong dòng tiền đối soát.</td>
-                </tr>
-                <tr>
-                  <td><strong>Điều 9.3</strong><br>(Giới hạn bồi thường)</td>
-                  <td>Bổ sung ngoại lệ: Mức trần bồi thường 06 tháng phí dịch vụ không áp dụng nếu Bên A vi phạm nghĩa vụ bảo mật làm rò rỉ bản phim (<em>Screener</em>) hoặc xâm phạm IP của Bên B.</td>
-                  <td>Ràng buộc trách nhiệm bảo vệ tuyệt đối bản phim gốc — tài sản cốt lõi của Bên B.</td>
-                </tr>
-                <tr>
-                  <td><strong>Điều 12.1</strong><br>(Quyền rút phim)</td>
-                  <td>Bổ sung quyền đơn phương rút phim của Bên B nếu sau <strong>06 tháng</strong> kể từ ngày ký hợp đồng, Bên A không chốt được bất kỳ hợp đồng phát hành hoặc suất chiếu thương mại nào.</td>
-                  <td>Thiết lập cơ chế thoát hiểm an toàn cho Bên B khi dịch vụ không đạt kỳ vọng.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
         </div>
 
-        <!-- NỘI DUNG BÀI PHÂN TÍCH TƯ VẤN PHÁP LÝ (TIẾNG ANH) -->
+        <!-- Bản dịch tương ứng sang Tiếng Anh cho tab English -->
         <div class="article-body" data-lang="en">
-          <h3>I. Governing Legal Framework</h3>
+          <h3 class="case-title" style="border:none; margin-top: 0.25rem;">
+            LEGAL ADVISORY OPINION ON THE CURATION AND DISTRIBUTION ADVISORY SERVICES AGREEMENT FOR PARTY B (DIRECTOR & IP OWNER)
+          </h3>
+
           <p>
-            Vietnamese legislation does not currently provide a standalone statutory regime specifically governing Curatorial Agreements. In legal substance, this agreement constitutes a commercial service contract intersecting with commercial agency and intellectual property licensing for an independent short film. Accordingly, the transaction is simultaneously governed by four primary pillars of Vietnamese law:
+            Currently, Vietnam does not have a specific standalone statutory regulation governing Curatorial Agreements; the legal nature of this agreement is a service provision contract. Furthermore, the subject matter of the agreement consists of specialized curation, advisory, and promotional support services to access the international film market for artistic works, specifically short/documentary films owned by an individual. Accordingly, this legal relationship is governed by the following groups of Vietnamese legal regulations:
           </p>
+
           <ol>
-            <li><strong>Civil Code 2015:</strong> Serves as the foundational law governing contract formation, performance, civil authorization scope, late-payment interest, and tortious liability.</li>
-            <li><strong>Commercial Law 2005:</strong> Governs commercial service provision (curation and distribution strategy consulting), commercial representation (where Party A negotiates with third-party distributors on Party B's behalf), and contractual remedies.</li>
-            <li><strong>Law on Intellectual Property 2005 (as amended and supplemented in 2025):</strong> Regulates copyright and related rights in cinematographic works, distribution and communication rights to the public, and licensing boundaries.</li>
-            <li><strong>Law on Cinema 2022:</strong> Governs film dissemination conditions, film rating/classification licensing, and content compliance obligations for domestic and digital distribution.</li>
+            <li>Civil Code 2015: Serves as the general law governing principles of contract formation and performance, scope of civil authorization, late-payment interest obligations, and non-contractual liability for damages.</li>
+            <li>Commercial Law 2005: Governs the nature of commercial service provision (curation, distribution strategy consulting), commercial representation (when Party A approaches and negotiates commercially with third parties on behalf of Party B), as well as contractual penalties and damages in business.</li>
+            <li>Law on Intellectual Property 2005 (as amended and supplemented in 2025): Regulates copyright and related rights in cinematographic works, rights of distribution and communication of works to the public, and licensing boundaries (transfer of right to use) for distribution platforms.</li>
+            <li>Law on Cinema 2022: Regulates conditions for film dissemination, film classification, procedures for granting Film Classification Licenses, and content censorship compliance obligations when releasing films in Vietnam or in cyberspace.</li>
           </ol>
 
-          <h3>II. Subject Matter of the Agreement</h3>
-          <ul>
-            <li><strong>Direct Subject Matter (Party A's Services):</strong> Encompasses three core deliverables: (i) Content curation, technical evaluation, storytelling/format optimization, and international Delivery Kit standardization; (ii) Distribution strategy across OTT platforms, film festivals, and project marketplaces; and (iii) Representation and commercial negotiation with content acquisitions teams.</li>
-            <li><strong>Indirect Subject Matter (Party B's IP):</strong> The short film, video/audio masters, and all underlying intellectual property rights legally owned by Party B. Notably, this agreement does not assign IP ownership to Party A; it solely grants marketing and commercial representation authority within agreed limits.</li>
-          </ul>
+          <h3>III. Assessment of Key Legal Risks for Party B</h3>
 
-          <h3>III. Key Legal Risks Identified for Party B</h3>
-          <ol>
-            <li><strong>Uncapped "Net Revenue" Deductions (Clause 1.2):</strong> Net Revenue (the base for Party B's 75% share) allows Party A to deduct third-party operational expenses <em>"including but not limited to"</em> platform fees, withholding taxes, aggregator fees, and sub-distributor/sales agent commissions. Multi-tiered intermediary deductions could severely erode Party B's net payout without any cost ceiling.</li>
-            <li><strong>Asymmetry Between Commission and Performance Obligations (Clauses 2.3 & 3.3):</strong> While Party A claims a 25% commission, Clause 3.3 disclaims all responsibility for commercial outcomes or platform acceptance. Meanwhile, Clause 2.3 grants negotiation authority without requiring Party B's prior written sign-off on minimum licensing fees or territorial scope.</li>
-            <li><strong>Prolonged Term and Restrictive Exit Mechanics (Clauses 4.1, 4.2 & 12):</strong> The default 5-year term with automatic annual renewal, combined with third-party platform Minimum Terms that survive expiration of the main agreement, can lock Party B's film out of independent exploitation for years.</li>
-            <li><strong>De Facto Exclusivity Under a "Non-Exclusive" Label (Clauses 6.2 & 13.2):</strong> Although labeled non-exclusive, the non-circumvention clause bars Party B from engaging any entity that Party A merely contacted or pitched—extending for 3 years post-termination (up to 8 years total).</li>
-            <li><strong>One-Sided Payment & Enforcement Remedies (Clauses 7.2, 7.3 & 7.5):</strong> Party B faces 0.05% daily late interest, 3x penalties for underreporting, and cumulative penalties for circumvention, whereas Clause 7.2 sets no payout deadline or late-payment penalty when Party A collects 100% of platform proceeds.</li>
-            <li><strong>Unilateral Audit Rights (Clause 7.5):</strong> Party A is granted read-only dashboard access to audit Party B, yet Party B has no contractual right to inspect original platform statements or audit Party A's accounting records.</li>
-            <li><strong>Disproportionately Low Liability Cap for Party A (Clause 9.3):</strong> While Party B bears uncapped indemnification obligations (including legal fees), Party A's maximum liability is capped at actual service fees received over the preceding 6 months—offering negligible protection if an unreleased screener is leaked.</li>
-          </ol>
+          <h4>1. Uncapped "Net Revenue" deduction formula.</h4>
+          <p>
+            Under Clause 1.2, <em>Net Revenue</em>—serving as the basis for Party B's 75% share—is defined as the actual amount received after Party A deducts all third-party operational expenses with the open-ended phrase <em>"including but not limited to..."</em>. Deductible items include not only withholding taxes or platform fees, but also <em>Aggregator</em> fees and intermediary distribution fees (<em>Sales Agent Fee</em>). If Party A routes the work through multiple intermediary tiers before reaching the final distribution platform, the remaining revenue prior to splitting with Party B may be substantially eroded without any cost-cap control mechanism for Party B.
+          </p>
 
-          <h3>IV. Recommended Negotiation Strategy for Party B</h3>
-          <div class="table-wrap">
-            <table class="legal-table">
-              <thead>
-                <tr>
-                  <th style="width: 22%;">Clause</th>
-                  <th style="width: 48%;">Proposed Amendment</th>
-                  <th style="width: 30%;">Objective for Party B</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Clause 1.2</strong><br>(Net Revenue)</td>
-                  <td>Delete <em>"including but not limited to"</em>; require documented receipts and Party B's prior written approval for any third-party aggregator or sales agent fees.</td>
-                  <td>Prevent uncontrolled multi-tier intermediary deductions from eroding net royalties.</td>
-                </tr>
-                <tr>
-                  <td><strong>Clause 2.3</strong><br>(Negotiation Authority)</td>
-                  <td>Require Party B's explicit written/email sign-off on licensing fees, territory, and Minimum Term prior to concluding any third-party deal.</td>
-                  <td>Preserve the Director's final decision-making authority over IP valuation and exploitation.</td>
-                </tr>
-                <tr>
-                  <td><strong>Clause 4.1</strong><br>(Contract Term)</td>
-                  <td>Reduce the initial term from 5 years to <strong>1–2 years</strong> and replace auto-renewal with mutual written renewal.</td>
-                  <td>Avoid locking the short film under an underperforming distribution arrangement.</td>
-                </tr>
-                <tr>
-                  <td><strong>Clauses 6.2 & 13.2</strong><br>(Non-Circumvention)</td>
-                  <td>Limit protected contacts to entities with documented substantive negotiation responses (excluding mass cold emails), cap the protected list at 5–10 named entities in an Annex, and reduce post-termination survival from 3 years to <strong>6–12 months</strong>.</td>
-                  <td>Ensure genuine non-exclusivity and preserve Party B's freedom to submit to festivals/platforms.</td>
-                </tr>
-                <tr>
-                  <td><strong>Clauses 7.2 & 7.5</strong><br>(Payouts & Audit)</td>
-                  <td>Mandate that Party A deliver original platform statements and remit Party B's 75% share within <strong>7–15 business days</strong> (subject to reciprocal 0.05% daily late interest), and grant Party B reciprocal statement inspection rights.</td>
-                  <td>Establish cash-flow fairness and full accounting transparency.</td>
-                </tr>
-                <tr>
-                  <td><strong>Clause 9.3</strong><br>(Liability Cap)</td>
-                  <td>Carve out breaches of confidentiality (e.g., leaking an unreleased screener) and IP infringement from the 6-month fee liability cap.</td>
-                  <td>Safeguard the integrity of the unreleased master film.</td>
-                </tr>
-                <tr>
-                  <td><strong>Clause 12.1</strong><br>(Film Withdrawal)</td>
-                  <td>Grant Party B a unilateral termination and withdrawal right if Party A fails to secure any commercial or festival placement within <strong>6 months</strong> of execution.</td>
-                  <td>Provide a clean exit mechanism if curation/distribution yields no results.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h4>2. Performance obligations</h4>
+          <p>
+            Party A receives 25% of Net Revenue, yet Clause 3.3 completely excludes Party A's liability regarding commercial performance, actual revenue levels, or whether the work is selected by platforms. Meanwhile, Clause 2.3 authorizes Party A to represent Party B in commercial negotiations without a mandatory mechanism requiring Party A to obtain prior approval...
+          </p>
         </div>
       </section>
     </div>
 
     <!-- =========================================================
-         TRANG 3: NGHIÊN CỨU (ĐỂ TRỐNG NỘI DUNG CHI TIẾT CHỜ BỔ SUNG)
+         TRANG 3: NGHIÊN CỨU
     ========================================================== -->
     <div id="page-research" class="page-view">
       <section class="box">
@@ -1174,7 +762,7 @@
     </div>
 
     <!-- =========================================================
-         TRANG 4: BÌNH LUẬN / COMMENTARY (ĐỂ TRỐNG CHỜ ĐĂNG BÀI)
+         TRANG 4: BÌNH LUẬN / COMMENTARY
     ========================================================== -->
     <div id="page-commentary" class="page-view">
       <section class="box">
@@ -1199,7 +787,6 @@
   <script>
     let currentLang = localStorage.getItem('pnk_lang') || 'vi';
 
-    // Chuyển đổi giữa 4 tab trên thanh điều hướng
     function switchPage(tabName) {
       document.querySelectorAll('.page-view').forEach(page => page.classList.remove('active'));
       document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
@@ -1209,7 +796,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Chuyển từ link tóm tắt ở trang Giới thiệu sang đúng mục ở trang Dự án / Nghiên cứu
     function navigateToSection(tabName, elementId) {
       switchPage(tabName);
       setTimeout(() => {
@@ -1220,27 +806,22 @@
       }, 60);
     }
 
-    // Mở / Đóng khung xem hợp đồng bảo mật
     function toggleContract() {
-      const drawer = document.getElementById('contract-drawer');
-      const isOpen = drawer.classList.toggle('open');
-      if (isOpen) {
-        drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+      const drawer = document.getElementById('pdf-drawer');
+      drawer.classList.toggle('open');
     }
 
-    // Chặn phím tắt lưu (Ctrl+S/Cmd+S), in (Ctrl+P/Cmd+P), copy (Ctrl+C/Cmd+C) khi đang mở hợp đồng
+    // Chặn phím tắt lưu và in khi đang mở hợp đồng
     document.addEventListener('keydown', function (e) {
-      const drawer = document.getElementById('contract-drawer');
+      const drawer = document.getElementById('pdf-drawer');
       if (drawer && drawer.classList.contains('open')) {
-        if ((e.ctrlKey || e.metaKey) && ['s', 'p', 'c', 'u'].includes(e.key.toLowerCase())) {
+        if ((e.ctrlKey || e.metaKey) && ['s', 'p'].includes(e.key.toLowerCase())) {
           e.preventDefault();
           return false;
         }
       }
     });
 
-    // Chuyển đổi ngôn ngữ Tiếng Việt / English
     function setLang(lang) {
       currentLang = lang;
       localStorage.setItem('pnk_lang', lang);
@@ -1257,9 +838,8 @@
       }
     }
 
-    // Xuất CV / Portfolio ở tab Giới thiệu ra file PDF
     function exportPDF() {
-      const drawer = document.getElementById('contract-drawer');
+      const drawer = document.getElementById('pdf-drawer');
       if (drawer) drawer.classList.remove('open');
 
       switchPage('about');
