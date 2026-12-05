@@ -339,6 +339,32 @@
       margin-bottom: 0.45rem;
       text-align: justify;
     }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .legal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+    .legal-table th {
+      background: var(--accent-soft);
+      font-weight: 700;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .legal-table td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid #f4f4f5;
+      vertical-align: top;
+      color: #27272a;
+    }
+    .legal-table tr:last-child td { border-bottom: none; }
 
     /* Khung nhúng file PDF hợp đồng (Chặn tải xuống, in, chuột phải) */
     .pdf-drawer {
@@ -654,7 +680,7 @@
           <span class="item-meta" data-lang="en">Legal Advisory</span>
         </div>
 
-        <!-- Nút Xem văn bản hợp đồng (nhúng file PDF gốc, chặn tải về) -->
+        <!-- Nút Xem văn bản hợp đồng -->
         <div>
           <button class="btn btn-primary" onclick="toggleContract()" data-lang="vi">
             Xem văn bản hợp đồng
@@ -679,14 +705,14 @@
           </object>
         </div>
 
-        <!-- Nội dung đúng nguyên văn từ ảnh của bạn (Tiếng Việt) -->
+        <!-- BÀI VIẾT TƯ VẤN PHÁP LÝ (TIẾNG VIỆT) -->
         <div class="article-body" data-lang="vi">
           <h3 class="case-title" style="border:none; margin-top: 0.25rem;">
             Ý KIẾN TƯ VẤN PHÁP LÝ HỢP ĐỒNG DỊCH VỤ GIÁM TUYỂN VÀ TƯ VẤN PHÁT HÀNH CHO BÊN B (ĐẠO DIỄN SỞ HỮU TÁC PHẨM)
           </h3>
 
           <p>
-            Hiện nay, Việt Nam chưa có một quy định cụ thể điều chỉnh độc lập cho Hợp đồng giám tuyển (Curatorial Agreement); bản chất của hợp đồng này là hợp đồng cung ứng dịch vụ. Bên cạnh đó, đối tượng của hợp đồng là dịch vụ chuyên môn giám tuyển, tư vấn và hỗ trợ quảng bá, tiếp cận thị trường điện ảnh quốc tế tác phẩm nghệ thuật, cụ thể là phim ngắn/phim tài liệu thuộc quyền sở hữu của cá nhân. Do đó, quan hệ pháp luật này chịu sự điều chỉnh của các nhóm quy phạm pháp luật Việt Nam:
+            Hiện nay, Việt Nam chưa có một quy định cụ thể điều chỉnh độc lập cho Hợp đồng giám tuyển (Curatorial Agreement); bản chất của hợp đồng này là hợp đồng cung ứng dịch vụ. Bên cạnh đó, đối tượng của hợp đồng là dịch vụ chuyên môn giám tuyển, tư vấn và hỗ trợ quảng bá, tiếp cận thị trường điện ảnh quốc tế tác phẩm nghệ thuật, cụ thể là phim ngắn/phim tài liệu thuộc quyền sở hữu của cá nhân. Do đó, quan hệ pháp luật này chịu sự điều chỉnh của các nhóm quy pháp luật Việt Nam:
           </p>
 
           <ol>
@@ -705,11 +731,82 @@
 
           <h4>2. Cam kết nghĩa vụ</h4>
           <p>
-            Bên A được hưởng tỷ lệ 25% trên doanh thu thuần, nhưng Điều 3.3 lại loại trừ hoàn toàn trách nhiệm của Bên A đối với hiệu quả thương mại, mức doanh thu thực tế hay khả năng tác phẩm được nền tảng lựa chọn. Đồng thời, Điều 2.3 trao quyền cho Bên A đại diện đàm phán thương mại nhưng lại thiếu cơ chế bắt buộc Bên A phải xin phê...
+            Bên A được hưởng tỷ lệ 25% trên doanh thu thuần, nhưng Điều 3.3 lại loại trừ hoàn toàn trách nhiệm của Bên A đối với hiệu quả thương mại, mức doanh thu thực tế hay khả năng tác phẩm được nền tảng lựa chọn. Đồng thời, Điều 2.3 trao quyền cho Bên A đại diện đàm phán thương mại nhưng lại thiếu cơ chế bắt buộc Bên A phải xin phê duyệt bằng văn bản của Bên B về mức giá bản quyền tối thiểu hoặc phạm vi lãnh thổ cấp phép trước khi giao dịch với đối tác.
+          </p>
+
+          <h4>3. Thời hạn hợp đồng kéo dài</h4>
+          <p>
+            Điều 4.1 ấn định thời hạn hợp đồng mặc định lên tới 05 năm kèm cơ chế tự động gia hạn từng năm nếu không thông báo chấm dứt trước 30 ngày. Khi Bên B muốn rút phim theo Điều 12, ngoài điều kiện phải chờ đủ 06 tháng phát hành và báo trước 30 ngày, Bên B còn bị ràng buộc bởi Thời hạn cam kết tối thiểu mà Bên A đã ký với nền tảng. Theo Điều 4.2, thời hạn này có thể kéo dài vượt quá cả thời hạn 05 năm của hợp đồng gốc, khiến Bên B mất quyền tự do khai thác tác phẩm trên các kênh khác.
+          </p>
+
+          <h4>4. Chế tài vi phạm và nghĩa vụ thanh toán bất bình đẳng</h4>
+          <p>
+            Hợp đồng thiết lập hệ thống chế tài rất nặng dành riêng cho Bên B: chậm thanh toán chịu lãi suất 0,05%/ngày (tương đương 18,25%/năm), che giấu doanh thu bị phạt gấp 03 lần, và vi phạm điều khoản chống vượt mặt (Non-Circumvention) bị áp dụng đồng thời cả phạt vi phạm lẫn nghĩa vụ thanh toán đủ 25% doanh thu. Ngược lại, trong kịch bản ưu tiên (Điều 7.2) khi Bên A thu hộ 100% tiền từ nền tảng, hợp đồng lại bỏ trống thời hạn bao nhiêu ngày Bên A phải chuyển trả 75% cho Bên B và hoàn toàn không có chế tài phạt chậm trả đối với Bên A.
+          </p>
+
+          <h4>5. Quyền giám sát và kiểm toán một chiều</h4>
+          <p>
+            Điều 7.5 chỉ trao quyền cho Bên A được truy cập chế độ xem vào hệ thống quản trị (Dashboard) của Bên B để đối soát doanh thu. Trong khi đó, ở kịch bản Bên A là đầu mối nhận tiền trực tiếp từ nền tảng, hợp đồng không quy định quyền của Bên B được tiếp cận báo cáo đối soát gốc (Original Statement) từ nền tảng hay quyền kiểm toán độc lập sổ sách của Bên A.
+          </p>
+
+          <h4>6. Giới hạn bồi thường thiệt hại quá thấp đối với Bên A</h4>
+          <p>
+            Trong khi Bên B phải gánh nghĩa vụ bồi hoàn toàn diện (tại Điều 8.4, bao gồm cả án phí và phí luật sư), thì Điều 9.3 lại giới hạn tổng mức bồi thường tối đa của Bên A chỉ bằng số phí dịch vụ thực tế Bên A nhận được từ tác phẩm đó trong 06 tháng gần nhất. Nếu Bên A vi phạm bảo mật làm rò rỉ bản phim gốc chưa phát hành ra thị trường khiến toàn bộ giá trị thương mại của phim bị xâm phạm, mức trần bồi thường này gần như không có giá trị khắc phục hậu quả.
+          </p>
+
+          <h3>IV. Đề xuất phương án đàm phán sửa đổi dành cho Bên B</h3>
+          <p>
+            Để thiết lập lại sự cân bằng quyền lợi mà vẫn giữ được thiện chí hợp tác thương mại, luật sư của Bên B nên đề xuất đàm phán sửa đổi bảy nhóm điều khoản trọng tâm sau:
+          </p>
+
+          <div class="table-wrap">
+            <table class="legal-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">Điều khoản</th>
+                  <th style="width: 76%;">Nội dung đề xuất sửa đổi cụ thể</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Điều 1.2</strong><br>(Doanh thu thuần)</td>
+                  <td>Loại bỏ cụm từ “nhưng không giới hạn ở” để đóng khung danh mục chi phí được khấu trừ. Quy định mọi khoản phí bên thứ ba (đặc biệt là phí Aggregator và Sales Agent) phải có chứng từ hợp lệ và phải được Bên B chấp thuận bằng văn bản trước khi khấu trừ.</td>
+                </tr>
+                <tr>
+                  <td><strong>Điều 2.3</strong><br>(Đại diện đàm phán)</td>
+                  <td>Bổ sung điều kiện tiên quyết: Bên A chỉ được phép ký kết hoặc xác nhận thỏa thuận phát hành với bên thứ ba sau khi Bên B phê duyệt bằng văn bản/email về mức giá, phạm vi lãnh thổ và thời hạn cấp phép.</td>
+                </tr>
+                <tr>
+                  <td><strong>Điều 4.1</strong><br>(Thời hạn hợp đồng)</td>
+                  <td>Rút ngắn thời hạn hợp đồng từ 05 năm xuống còn 02 – 03 năm. Bãi bỏ cơ chế tự động gia hạn, thay bằng việc gia hạn trên cơ sở thỏa thuận bằng văn bản của hai bên.</td>
+                </tr>
+                <tr>
+                  <td><strong>Điều 6.2 & 13.2</strong><br>(Chống vượt mặt)</td>
+                  <td>Thu hẹp phạm vi bảo vệ đối tác: Chỉ tính là đối tác do Bên A giới thiệu khi Bên A chứng minh được đã gửi hồ sơ phim và có phản hồi thương thảo thực chất từ đối tác (không tính email chào hàng đại trà); Rút ngắn thời hạn ràng buộc sau chấm dứt hợp đồng tại Điều 13.2 từ 03 năm xuống còn 06 – 12 tháng.</td>
+                </tr>
+                <tr>
+                  <td><strong>Điều 7.2 & 7.5</strong><br>(Thanh toán & Đối soát)</td>
+                  <td>Bổ sung tại Điều 7.2: Bên A có nghĩa vụ gửi bản sao báo cáo đối soát gốc từ nền tảng và thanh toán 75% doanh thu cho Bên B trong vòng 07 – 15 ngày làm việc kể từ ngày nhận tiền; nếu chậm trả chịu lãi suất 0,05%/ngày tương tự Bên B. Bổ sung quyền của Bên B được kiểm tra báo cáo gốc của nền tảng tại Điều 7.5.</td>
+                </tr>
+                <tr>
+                  <td><strong>Điều 9.3</strong><br>(Giới hạn bồi thường)</td>
+                  <td>Bổ sung điều khoản loại trừ: Mức trần bồi thường 06 tháng phí dịch vụ không áp dụng trong trường hợp Bên A vi phạm nghĩa vụ bảo mật làm rò rỉ bản phim hoặc xâm phạm quyền sở hữu trí tuệ của Bên B.</td>
+                </tr>
+                <tr>
+                  <td><strong>Điều 12.1</strong><br>(Quyền rút phim)</td>
+                  <td>Bổ sung quyền đơn phương chấm dứt và rút tác phẩm của Bên B nếu sau 06 tháng kể từ ngày ký hợp đồng, Bên A không ký kết được bất kỳ hợp đồng phát hành thương mại nào cho tác phẩm.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            <strong>Tóm lại,</strong><br>
+            Về tổng thể, dự thảo hợp đồng có cấu trúc chặt chẽ về mặt kỹ thuật vận hành nhưng đang nghiêng hẳn về phía bảo vệ Bên A thông qua việc mở rộng quyền khấu trừ chi phí, kéo dài thời hạn ràng buộc và giới hạn tối đa trách nhiệm bồi thường. Khi bước vào bàn đàm phán, Bên B có thể giữ nguyên tỷ lệ phân chia doanh thu 25% – 75% như một sự nhượng bộ thiện chí, từ đó tập trung yêu cầu Bên A điều chỉnh ba vấn đề pháp lý: (1) Quyền phê duyệt cuối cùng của Bên B đối với các điều khoản thương mại ký với nền tảng; (2) Thời hạn thanh toán cụ thể kèm quyền kiểm tra báo cáo gốc của nền tảng; và (3) Thời hạn áp dụng điều khoản chống vượt mặt.
           </p>
         </div>
 
-        <!-- Bản dịch tương ứng sang Tiếng Anh cho tab English -->
+        <!-- BÀI VIẾT TƯ VẤN PHÁP LÝ (TIẾNG ANH) -->
         <div class="article-body" data-lang="en">
           <h3 class="case-title" style="border:none; margin-top: 0.25rem;">
             LEGAL ADVISORY OPINION ON THE CURATION AND DISTRIBUTION ADVISORY SERVICES AGREEMENT FOR PARTY B (DIRECTOR & IP OWNER)
@@ -735,7 +832,78 @@
 
           <h4>2. Performance obligations</h4>
           <p>
-            Party A receives 25% of Net Revenue, yet Clause 3.3 completely excludes Party A's liability regarding commercial performance, actual revenue levels, or whether the work is selected by platforms. Meanwhile, Clause 2.3 authorizes Party A to represent Party B in commercial negotiations without a mandatory mechanism requiring Party A to obtain prior approval...
+            Party A receives 25% of Net Revenue, yet Clause 3.3 completely excludes Party A's liability regarding commercial performance, actual revenue levels, or whether the work is selected by platforms. Meanwhile, Clause 2.3 authorizes Party A to represent Party B in commercial negotiations without a mandatory mechanism requiring Party A to obtain Party B's written approval regarding minimum licensing fees or territorial scope prior to transacting with partners.
+          </p>
+
+          <h4>3. Prolonged contract term</h4>
+          <p>
+            Clause 4.1 sets a default contract term of up to 05 years with an automatic annual renewal mechanism unless terminated by notice at least 30 days in advance. When Party B wishes to withdraw the film under Clause 12, in addition to waiting 06 months after release and giving 30 days' prior notice, Party B remains bound by the Minimum Term signed between Party A and the platform. Under Clause 4.2, this period may extend beyond the 05-year term of the main agreement, depriving Party B of the freedom to exploit the work on other channels.
+          </p>
+
+          <h4>4. Unequal violation remedies and payment obligations</h4>
+          <p>
+            The agreement imposes severe remedies exclusively on Party B: late payment incurs interest at 0.05%/day (equivalent to 18.25%/year), concealing revenue triggers a 3x penalty, and breaching the Non-Circumvention clause incurs both liquidated damages and the obligation to pay the full 25% revenue share. Conversely, under the priority scenario (Clause 7.2) where Party A collects 100% of proceeds from platforms, the agreement specifies no deadline within which Party A must remit 75% to Party B and imposes no late-payment penalty on Party A.
+          </p>
+
+          <h4>5. Unilateral monitoring and audit rights</h4>
+          <p>
+            Clause 7.5 only grants Party A view access to Party B's management system (Dashboard) to reconcile revenue. Meanwhile, in scenarios where Party A directly receives funds from platforms, the agreement provides no right for Party B to access original platform statements or independently audit Party A's books.
+          </p>
+
+          <h4>6. Disproportionately low liability cap for Party A</h4>
+          <p>
+            While Party B bears comprehensive indemnification obligations (under Clause 8.4, including court fees and legal fees), Clause 9.3 caps Party A's total liability at the actual service fees received by Party A from that specific work over the preceding 06 months. If Party A breaches confidentiality by leaking an unreleased master film onto the market, destroying the film's commercial value, this liability cap offers virtually no meaningful remedy.
+          </p>
+
+          <h3>IV. Proposed Contractual Amendments for Party B</h3>
+          <p>
+            To restore a balance of interests while maintaining commercial goodwill, Party B's counsel should propose negotiating amendments to seven core groups of clauses:
+          </p>
+
+          <div class="table-wrap">
+            <table class="legal-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">Clause</th>
+                  <th style="width: 76%;">Specific Proposed Amendment</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Clause 1.2</strong><br>(Net Revenue)</td>
+                  <td>Remove the phrase “including but not limited to” to fix the list of deductible expenses. Stipulate that all third-party fees (especially Aggregator and Sales Agent fees) must be supported by valid invoices/vouchers and approved in writing by Party B prior to deduction.</td>
+                </tr>
+                <tr>
+                  <td><strong>Clause 2.3</strong><br>(Negotiation Authority)</td>
+                  <td>Add a condition precedent: Party A may only execute or confirm distribution agreements with third parties after Party B approves in writing/email the pricing, territorial scope, and licensing duration.</td>
+                </tr>
+                <tr>
+                  <td><strong>Clause 4.1</strong><br>(Contract Term)</td>
+                  <td>Shorten the contract term from 05 years to 02 – 03 years. Abolish the automatic renewal mechanism and replace it with renewal based on mutual written agreement of both parties.</td>
+                </tr>
+                <tr>
+                  <td><strong>Clauses 6.2 & 13.2</strong><br>(Non-Circumvention)</td>
+                  <td>Narrow the scope of protected partners: A partner is deemed introduced by Party A only when Party A proves it submitted the film dossier and received a substantive negotiation response (excluding mass cold emails); shorten the post-termination restriction period under Clause 13.2 from 03 years to 06 – 12 months.</td>
+                </tr>
+                <tr>
+                  <td><strong>Clauses 7.2 & 7.5</strong><br>(Payment & Reconciliation)</td>
+                  <td>Add to Clause 7.2: Party A must send a copy of the original platform statement and remit 75% of revenue to Party B within 07 – 15 business days of receipt; late payment incurs 0.05%/day interest reciprocal to Party B. Add Party B's right to inspect original platform statements under Clause 7.5.</td>
+                </tr>
+                <tr>
+                  <td><strong>Clause 9.3</strong><br>(Liability Cap)</td>
+                  <td>Add an exclusion clause: The 06-month service fee liability cap shall not apply if Party A breaches confidentiality obligations resulting in a leak of the film or infringes Party B's intellectual property rights.</td>
+                </tr>
+                <tr>
+                  <td><strong>Clause 12.1</strong><br>(Film Withdrawal)</td>
+                  <td>Add Party B's right to unilaterally terminate and withdraw the work if, after 06 months from the signing date, Party A has not concluded any commercial distribution agreement for the work.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            <strong>In summary,</strong><br>
+            Overall, the draft agreement is tightly structured in terms of operational mechanics but heavily favors Party A by broadening expense deductions, extending binding terms, and capping liability. Entering negotiations, Party B may retain the 25% – 75% revenue split as a gesture of goodwill, focusing instead on requiring Party A to adjust three core legal issues: (1) Party B's final approval right over commercial terms signed with platforms; (2) A specific payment timeline coupled with the right to inspect original platform statements; and (3) The duration of the non-circumvention clause.
           </p>
         </div>
       </section>
@@ -811,7 +979,6 @@
       drawer.classList.toggle('open');
     }
 
-    // Chặn phím tắt lưu và in khi đang mở hợp đồng
     document.addEventListener('keydown', function (e) {
       const drawer = document.getElementById('pdf-drawer');
       if (drawer && drawer.classList.contains('open')) {
